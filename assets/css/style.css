@@ -263,3 +263,6 @@ body.edge-on .edge-hint{opacity:1}
 .sheet.viewer .x{width:36px;height:36px}
 .sheet .vbody .quote{font-size:28px}
 .pin[role=button],.pin[href]{cursor:pointer}
+/* Borda do mapa: nada do board é clicável */
+body.edge-on .world,body.edge-on .world *{pointer-events:none!important;cursor:default}
+body.edge-on .edge-card,body.edge-on .edge-card *{pointer-events:none}

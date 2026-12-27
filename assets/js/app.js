@@ -263,6 +263,7 @@
   function updateEdge() {
     var on = !state.open && atMin();
     document.body.classList.toggle('edge-on', on);
+    world.setAttribute('aria-hidden', on ? 'true' : 'false'); if ('inert' in world) world.inert = on;
     $('#edge').setAttribute('aria-hidden', on ? 'false' : 'true');
     var o = state.over, oe = easeOut(o);
     $('#edge-hint').style.opacity = on ? Math.max(0, 1 - o * 2.4).toFixed(2) : '';
