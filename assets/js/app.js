@@ -524,7 +524,7 @@
     yt = 'loading';
     ytLoad(function () {
       yt = new YT.Player('yt-frame', {
-        width: 220, height: 220, videoId: cur().youtube,
+        width: 200, height: 200, videoId: cur().youtube,
         playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 0, disablekb: 1 },
         events: {
           onReady: function () { ytReady = true; ytVol(); ytInfo(); if (ytWant) yt.playVideo(); },

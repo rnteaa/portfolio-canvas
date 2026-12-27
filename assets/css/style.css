@@ -267,10 +267,10 @@ body.edge-on .edge-hint{opacity:1}
 body.edge-on .world,body.edge-on .world *{pointer-events:none!important;cursor:default}
 body.edge-on .edge-card,body.edge-on .edge-card *{pointer-events:none}
 /* Capa do player com o vídeo do YouTube (precisa ficar visível, mín. 200×200) */
-.yt-sleeve{position:fixed;right:76px;top:82px;z-index:85;padding:8px;border-radius:18px;animation:sleeveIn .35s cubic-bezier(.22,1,.36,1) both}
+.yt-sleeve{position:fixed;right:28px;top:80px;z-index:85;padding:8px;border-radius:18px;animation:sleeveIn .35s cubic-bezier(.22,1,.36,1) both}
 @keyframes sleeveIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
-.yt-box{width:220px;height:220px;border-radius:12px;overflow:hidden;background:#111}
-.yt-box iframe{display:block;width:220px;height:220px;border:0}
+.yt-box{width:200px;height:200px;border-radius:12px;overflow:hidden;background:#111}
+.yt-box iframe{display:block;width:200px;height:200px;border:0}
 .yt-close{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--glass-edge);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:var(--shadow-card)}
 .yt-close svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 body.arch .yt-sleeve{top:auto;bottom:28px;right:28px}
