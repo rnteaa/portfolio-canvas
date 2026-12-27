@@ -95,10 +95,14 @@
     {
       "title": "Teachable Checkout",
       "year": "2026",
-      "subtitle": "When constraints were the protagonist",
+      "subtitle": "When constraints were the protagonist · Protected",
       "color": "#E0E7FF",
       "accent": "#6366F1",
-      "url": "https://renataportfolio.figma.site/"
+      "url": "https://renataportfolio.figma.site/",
+      "soft": "#DCFCE7",
+      "context": "Improving Teachable’s checkout meant combining Stripe’s inflexible components with our own in-house system. Design became responsible for finding a cohesive solution. This case is protected: ask me for a walkthrough.",
+      "process": "On-site interviews, a map of the current journey, three rounds of paper prototypes and usability tests with everyday users.",
+      "outcome": "A shorter, more direct flow, with everyday language, big buttons and one main action per screen."
     },
     {
       "title": "Design sprint",
@@ -106,11 +110,53 @@
       "subtitle": "An offline event, turned into an in-app journey",
       "color": "#FDE7C8",
       "accent": "#F59E0B",
-      "url": "https://renataportfolio.figma.site/"
+      "url": "https://renataportfolio.figma.site/",
+      "soft": "#E0F2FE",
+      "context": "A scalable in-app experience for an offline event, transforming a marketing acquisition campaign into a seamless product journey — designed and validated in a sprint.",
+      "process": "On-site interviews, a map of the current journey, three rounds of paper prototypes and usability tests with everyday users.",
+      "outcome": "A shorter, more direct flow, with everyday language, big buttons and one main action per screen."
     }
   ],
   "archive": {
     "title": "Everything I keep, unfiltered",
     "started": "2021"
-  }
+  },
+  "music": [
+    {
+      "name": "days of gold",
+      "artist": "xander., Lucid Keys",
+      "url": "https://open.spotify.com/track/5aMSDZK2GEsItrX691L48u",
+      "label": "radial-gradient(circle at 35% 35%, #FDE68A, #F59E0B)",
+      "notes": [
+        196,
+        246.94,
+        293.66,
+        392
+      ]
+    },
+    {
+      "name": "better days",
+      "artist": "steezy prime, Devon Rea, fnonose",
+      "url": "https://open.spotify.com/track/1VXyY0aDTyYoS02G46U1As",
+      "label": "radial-gradient(circle at 35% 35%, #BAE6FD, #38BDF8)",
+      "notes": [
+        174.61,
+        220,
+        261.63,
+        329.63
+      ]
+    },
+    {
+      "name": "Whispers of Eden",
+      "artist": "Nogymx",
+      "url": "https://open.spotify.com/track/5GANnWZHifLO3LDX2bV482",
+      "label": "radial-gradient(circle at 35% 35%, #BBF7D0, #4ADE80)",
+      "notes": [
+        146.83,
+        220,
+        277.18,
+        329.63
+      ]
+    }
+  ]
 }

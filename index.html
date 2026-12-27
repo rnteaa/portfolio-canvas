@@ -13,21 +13,21 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<main id="viewport" class="viewport" aria-label="Board">
+<main id="viewport" class="viewport" aria-label="Board: drag to move, pinch or Ctrl + scroll to zoom">
   <div id="world" class="world"></div>
 </main>
 
 <!-- Borda do mapa -->
 <div id="edge" class="edge" aria-hidden="true">
   <div id="edge-cards" class="edge-cards"></div>
-  <div class="edge-frame"><span class="edge-chip">edge of the board</span></div>
-  <div class="edge-hint">
-    <p class="edge-title">here be more references</p>
-    <p class="edge-sub">you’ve reached the edge of the board · keep zooming out</p>
-  </div>
+  <div id="edge-frame" class="edge-frame"><span class="edge-chip">edge of the board</span></div>
+</div>
+<div id="edge-hint" class="edge-hint" aria-live="polite">
+  <p class="edge-title">here be more references</p>
+  <p class="edge-sub">you’ve reached the edge of the board · keep zooming out</p>
 </div>
 
-<!-- Interface -->
+<!-- Menu da esquerda -->
 <aside id="panel" class="panel ui" aria-label="Menu">
   <div class="glass namecard"><strong id="p-name"></strong><span id="p-headline" class="muted"></span></div>
   <div class="glass seg" role="group" aria-label="Filter the board">
@@ -42,18 +42,44 @@
     <button type="button" data-go="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM20 6l-8 7-8-7"/></svg>Contact</button>
   </nav>
   <div class="actions">
-    <button type="button" class="glass sq" id="btn-shuffle" data-tip="Shuffle" aria-label="Shuffle the references"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c5 0 6 10 11 10h3M18 14l3 3-3 3M3 17h4c1.5 0 2.6-.9 3.5-2M14 9c1-1.2 2.2-2 4-2h3M18 4l3 3-3 3"/></svg></button>
-    <button type="button" class="glass sq" id="btn-surprise" data-tip="Surprise me" aria-label="Jump to a random reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg></button>
-    <button type="button" class="glass sq" id="btn-archive" data-tip="Archive" aria-label="Open the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></button>
-    <button type="button" class="glass sq" id="btn-dark" data-tip="Dark mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <button type="button" class="glass sq" id="btn-add" data-tip="Add item" aria-label="Show or hide the add menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3.4c1.9 1.6 4.4 4.2 6.2 6.3-.8.6-2.4.7-3.6.4l-3.6 3.6c.6 1.6.3 3.3-.6 4.3l-3.2-3.2-4.6 4.7-1.2.2.2-1.2 4.6-4.6-3.1-3.2c1-.9 2.6-1.3 4.2-.6l3.6-3.6c-.3-1.3-.2-2.8.3-3.4"/></svg></button>
+    <button type="button" class="glass sq" id="btn-shuffle" data-tip="Shuffle" aria-label="Shuffle the cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 7.1c1.4-.1 2.8 0 4 .2 4.6.7 5.3 9.7 10.2 9.6h3.3M18.4 14.2l2.8 2.7-2.7 2.9M3.1 16.9c1.5 0 2.9-.1 4-.7 1-.5 1.6-1.2 2.3-2.1M13.6 9.3c1.1-1.4 2.4-2.3 4.4-2.4h2.8M18.5 4.1l2.7 2.8-2.8 2.8"/></svg></button>
+    <button type="button" class="glass sq" id="btn-rainbow" data-tip="Sort by color" aria-label="Sort the references by color" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 17.4c.1-4.9 3.8-8.6 8.5-8.5 4.6.1 8.2 3.8 8.3 8.4M7.1 17.3c.1-2.8 2.2-4.9 4.9-4.9 2.6 0 4.8 2.2 4.8 4.9M10.4 17.2c.1-.9.8-1.5 1.6-1.5.9 0 1.5.7 1.6 1.6"/></svg></button>
+    <button type="button" class="glass sq" id="btn-surprise" data-tip="Surprise me" aria-label="Surprise me: jump to a random item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.5 4.3 2.6 6.5 7.1 7-4.4.6-6.5 2.7-7 7.1-.6-4.3-2.7-6.5-7.1-7 4.4-.6 6.5-2.8 7-7.1zM18.6 15.6c.2 1.6 1 2.4 2.6 2.6-1.6.2-2.4 1-2.6 2.6-.2-1.6-1-2.4-2.6-2.6 1.6-.2 2.4-1 2.6-2.6z"/></svg></button>
   </div>
+  <nav id="drawer" class="glass drawer" aria-label="Add item" hidden>
+    <span class="muted goto-label">Add <em>· only on your screen</em></span>
+    <button type="button" data-add="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Zm0 0v5h5"/></svg>Note</button>
+    <button type="button" data-add="quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>Quote</button>
+    <button type="button" data-add="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Link</button>
+  </nav>
 </aside>
 
+<!-- Topo direito: player e dark mode -->
+<div id="player" class="glass player ui" role="group" aria-label="Music player">
+  <button type="button" id="player-toggle" class="player-main" aria-expanded="false">
+    <span id="disc" class="disc" aria-hidden="true"><span id="disc-label" class="disc-label"></span></span>
+    <span class="player-txt"><span id="track-name" class="track"></span><span id="track-status" class="muted tstat"></span></span>
+    <span id="eq" class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <span id="player-controls" class="player-controls" hidden>
+    <button type="button" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M18 6v12L9 12Z"/><rect class="f" x="5" y="6" width="2.5" height="12" rx="1"/></svg></button>
+    <button type="button" id="play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" class="f" d="M7 5v14l12-7Z"/></svg></button>
+    <button type="button" id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 6v12l9-6Z"/><rect class="f" x="16.5" y="6" width="2.5" height="12" rx="1"/></svg></button>
+    <a id="spotify" target="_blank" rel="noopener" aria-label="Open this track on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="wave" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>
+    <input id="vol" class="vol" type="range" min="0" max="100" step="1" value="20" aria-label="Volume">
+  </span>
+</div>
+<button type="button" id="btn-dark" class="glass round ui" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+
+<!-- Base -->
+<div class="glass minimap ui"><button type="button" id="minimap" aria-label="Minimap: click to jump to an area of the board"><span id="mini-items"></span><span id="mini-vp" class="mini-vp" aria-hidden="true"></span></button></div>
 <div class="glass framing ui" role="group" aria-label="Framing">
   <button type="button" id="btn-fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>See all</button>
   <button type="button" id="btn-center" aria-label="Back to the center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 </div>
-
 <div class="glass zoom" role="group" aria-label="Zoom">
   <button type="button" id="zoom-out" aria-label="Zoom out (hold to keep zooming)">−</button>
   <span id="zoom-label">100%</span>
@@ -62,15 +88,20 @@
 
 <div id="toast" class="toast glass" role="status" hidden></div>
 
+<!-- Folha de um item / case -->
+<div id="sheet-bg" class="sheet-bg" hidden></div>
+<article id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></article>
+
 <!-- Archive -->
 <section id="archive" class="archive" aria-label="Archive" hidden>
   <div id="archive-scroll" class="archive-scroll">
-    <header class="archive-head">
-      <h1><button type="button" id="archive-back" class="crumb">← Renata</button> <span class="slash">/</span> Archive</h1>
+    <header id="archive-head" class="archive-head">
+      <h1><button type="button" class="crumb" data-back>← Renata</button> <span class="slash">/</span> Archive</h1>
       <dl id="archive-info" class="archive-info"></dl>
     </header>
     <div id="archive-grid" class="masonry"></div>
   </div>
+  <div id="archive-float" class="archive-float" aria-hidden="true"><button type="button" class="crumb" data-back tabindex="-1">← Renata</button> <span class="slash">/</span> Archive <span id="float-count" class="muted"></span></div>
 </section>
 
 <noscript><p style="padding:24px;font-family:sans-serif">This portfolio needs JavaScript to draw the board.</p></noscript>

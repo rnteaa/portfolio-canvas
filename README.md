@@ -96,3 +96,13 @@ e abra http://localhost:8000.
 ## Design system
 
 As decisões visuais estão no design system **Mosaico**. Quando algo mudar de forma definitiva no protótipo, o design system é atualizado no fim da sessão e `assets/css/tokens.css` é gerado de novo a partir dele.
+
+## O que funciona no site
+
+- **Board**: arrastar, pinça ou Ctrl + scroll para zoom, mini mapa clicável, See all / centralizar, filtro All / Work.
+- **Ações**: Add (nota, citação ou link — só na tela de quem visita, não salva), Shuffle, ordenar por cor e Surprise.
+- **Cases**: clique abre a folha com Context / Process / Outcome e "Next case".
+- **Likes**: o coração de cada referência fica salvo no navegador de quem visita.
+- **Player**: som ambiente gerado no próprio navegador (sem arquivos de áudio), com link para a faixa no Spotify. Edite `music` em `content/profile.json`.
+- **Borda do mapa → Archive**: no zoom mínimo aparecem as 7 últimas referências salvas; continuar afastando (ou segurar o "−") leva ao Archive. Esc volta.
+- **Dark mode**, salvo no navegador.
