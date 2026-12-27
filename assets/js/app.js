@@ -19,6 +19,7 @@
   var Z_MIN = 0.17, Z_MAX = 1.6, EDGE_COUNT = 7, PORT = { x: -625, y: -625, w: 1250, h: 1250 };
 
   var $ = function (s) { return document.querySelector(s); };
+  function on(sel, ev, fn) { var n = document.querySelector(sel); if (n) n.addEventListener(ev, fn); }
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var viewport = $('#viewport'), world = $('#world');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -448,7 +449,7 @@
       img.src = r.image;
     });
   }
-  $('#btn-rainbow').addEventListener('click', function () {
+  on('#btn-rainbow', 'click', function () {
     var btn = this; state.rainbow = !state.rainbow;
     btn.classList.toggle('on', state.rainbow); btn.setAttribute('aria-pressed', state.rainbow);
     btn.dataset.tip = state.rainbow ? 'Newest first' : 'Sort by color'; flash(btn, 'pop');
@@ -461,7 +462,7 @@
   });
 
   // ---------- adicionar (só nesta tela) ----------
-  $('#btn-add').addEventListener('click', function () {
+  on('#btn-add', 'click', function () {
     var d = $('#drawer'), open = d.hidden; d.hidden = !open;
     this.classList.toggle('on', open); this.setAttribute('aria-expanded', open); flash(this, 'pop');
   });
@@ -485,14 +486,14 @@
   });
 
   // ---------- botões ----------
-  $('#btn-shuffle').addEventListener('click', function () {
+  on('#btn-shuffle', 'click', function () {
     flash(this, 'spin');
     var list = boardRefs();
     for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
-    state.rainbow = false; $('#btn-rainbow').classList.remove('on'); $('#btn-rainbow').setAttribute('aria-pressed', false);
+    state.rainbow = false; 
     build(1 + Math.floor(Math.random() * 1e6), list); fitAll();
   });
-  $('#btn-surprise').addEventListener('click', function () {
+  on('#btn-surprise', 'click', function () {
     flash(this, 'pop');
     var refs = state.pins.filter(function (p) { return p.group === 'ref'; });
     if (refs.length) focusOn(refs[Math.floor(Math.random() * refs.length)]);
@@ -622,7 +623,7 @@
     if (e.key !== 'Escape') return;
     if (!$('#sheet').hidden) return closeSheet();
     if (state.open) return closeArchive();
-    if (!$('#drawer').hidden) { $('#drawer').hidden = true; $('#btn-add').classList.remove('on'); $('#btn-add').setAttribute('aria-expanded', false); }
+    
     if (state.playerOpen) { state.playerOpen = false; drawPlayer(); }
   });
   window.addEventListener('resize', function () { buildEdge(); applyCam(); });
