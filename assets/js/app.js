@@ -196,7 +196,7 @@
     };
     camAnim = requestAnimationFrame(step);
   }
-  function leftInset() { return innerWidth > 700 ? 290 : 16; }
+  function leftInset() { return innerWidth > 700 ? 220 : 16; }
   function frame(b, pad, maxZ) {
     var W = innerWidth, H = innerHeight, L = leftInset();
     var z = Math.max(Z_MIN, Math.min(maxZ || 1, Math.min((W - L - pad * 2) / b.w, (H - pad * 2) / b.h)));
@@ -237,7 +237,7 @@
     v.style.width = Math.max(4, x1 - x0) + 'px'; v.style.height = Math.max(4, y1 - y0) + 'px';
   }
   $('#minimap').addEventListener('click', function (e) {
-    var r = this.getBoundingClientRect(), wx = (e.clientX - r.left) / mini.s + mini.ox, wy = (e.clientY - r.top) / mini.s + mini.oy, z = state.cam.z;
+    var r = this.getBoundingClientRect(), k = r.width / MW || 1, wx = (e.clientX - r.left) / k / mini.s + mini.ox, wy = (e.clientY - r.top) / k / mini.s + mini.oy, z = state.cam.z;
     animateTo({ z: z, x: innerWidth / 2 - wx * z, y: innerHeight / 2 - wy * z });
   });
 
@@ -334,11 +334,35 @@
     $('#archive-scroll').scrollTop = 0; $('#archive-float').classList.remove('on');
     var back = a.querySelector('[data-back]'); if (back) back.focus({ preventScroll: true });
   }
+  // Volta do Archive: o Archive some suavemente e o board aparece já enquadrado, sem passar de novo pela Borda do mapa.
+  var closing = false;
   function closeArchive() {
-    if (!state.open) return;
-    state.open = false;
-    animOver(0, function () { $('#archive').hidden = true; animateTo(frame(state.bounds, 40, 1)); });
+    if (!state.open || closing) return;
+    closing = true;
+    cancelAnimationFrame(overAnim); cancelAnimationFrame(camAnim); clearTimeout(settleT);
+    var a = $('#archive'), dur = reduceMotion ? 0 : 420;
+    state.over = 0; state.cam = frame(state.bounds, 40, 1);
+    applyCam();                                                  // posiciona o board por baixo, com o Archive ainda na frente
+    a.style.transition = 'opacity ' + dur + 'ms cubic-bezier(.4,0,.2,1), transform ' + dur + 'ms cubic-bezier(.4,0,.2,1)';
+    a.style.pointerEvents = 'none';
+    requestAnimationFrame(function () { a.style.opacity = '0'; a.style.transform = 'scale(1.03)'; });
+    if (dur && viewport.animate) viewport.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: dur + 120, easing: 'cubic-bezier(.22,1,.36,1)' });
+    setTimeout(function () {
+      a.hidden = true; a.style.transition = ''; a.style.pointerEvents = ''; a.style.opacity = ''; a.style.transform = '';
+      state.open = false; closing = false; applyCam();
+    }, dur + 20);
   }
+  // Archive é rolagem: bloqueia zoom do navegador (Ctrl/⌘ + scroll, pinça no trackpad e no Safari)
+  $('#archive').addEventListener('wheel', function (e) { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+  ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener('touchmove', function (e) { if (state.open && e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || !/^(=|\+|-|_|0)$/.test(e.key)) return;
+    e.preventDefault();
+    if (state.open) return;
+    if (e.key === '0') return fitAll();
+    zoomAt(state.cam.z * (e.key === '-' || e.key === '_' ? 0.8 : 1.25), innerWidth / 2, innerHeight / 2);
+  });
   $('#archive-scroll').addEventListener('scroll', function () {
     var y = this.scrollTop, last = this._last || 0;
     $('#archive-float').classList.toggle('on', y > 120 && y < last);
