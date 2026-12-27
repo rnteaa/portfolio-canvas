@@ -196,7 +196,7 @@
     };
     camAnim = requestAnimationFrame(step);
   }
-  function leftInset() { return innerWidth > 700 ? 220 : 16; }
+  function leftInset() { return innerWidth > 700 ? 240 : 16; }
   function frame(b, pad, maxZ) {
     var W = innerWidth, H = innerHeight, L = leftInset();
     var z = Math.max(Z_MIN, Math.min(maxZ || 1, Math.min((W - L - pad * 2) / b.w, (H - pad * 2) / b.h)));

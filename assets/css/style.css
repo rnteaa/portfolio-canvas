@@ -235,13 +235,13 @@ body.edge-on .edge-hint{opacity:1}
 [hidden]{display:none!important}
 .masonry a{color:inherit;text-decoration:none}
 .masonry a:focus-visible,.masonry [role=button]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
-/* Menus do board 30% menores (as distâncias até a borda da tela continuam iguais) */
-.panel,.player,.round,.minimap,.framing,.zoom{zoom:.7}
-.panel{left:40px;top:40px}
-.round{right:40px;top:40px}
-.player{right:100px;top:40px}
-.minimap{left:40px;bottom:40px}
-.zoom{right:40px;bottom:40px}
-.framing{right:224px;bottom:40px}
+/* Menus do board 20% menores (as distâncias até a borda da tela continuam iguais) */
+.panel,.player,.round,.minimap,.framing,.zoom{zoom:.8}
+.panel{left:35px;top:35px}
+.round{right:35px;top:35px}
+.player{right:95px;top:35px}
+.minimap{left:35px;bottom:35px}
+.zoom{right:35px;bottom:35px}
+.framing{right:219px;bottom:35px}
 /* Archive é só scroll: sem zoom de pinça */
 .archive,.archive *{touch-action:pan-y}
