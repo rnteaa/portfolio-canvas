@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renata Rodrigues — Product designer</title>
+<meta name="description" content="Portfolio and references of Renata Rodrigues, product designer in São Paulo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%222%22 y=%222%22 width=%2212%22 height=%2212%22 rx=%224%22 fill=%22%231C1917%22/%3E%3Crect x=%2218%22 y=%222%22 width=%2212%22 height=%2228%22 rx=%224%22 fill=%22%23F5F3EF%22 stroke=%22%231C1917%22/%3E%3Crect x=%222%22 y=%2218%22 width=%2212%22 height=%2212%22 rx=%224%22 fill=%22%23F6E7A8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main id="viewport" class="viewport" aria-label="Board">
+  <div id="world" class="world"></div>
+</main>
+
+<!-- Borda do mapa -->
+<div id="edge" class="edge" aria-hidden="true">
+  <div id="edge-cards" class="edge-cards"></div>
+  <div class="edge-frame"><span class="edge-chip">edge of the board</span></div>
+  <div class="edge-hint">
+    <p class="edge-title">here be more references</p>
+    <p class="edge-sub">you’ve reached the edge of the board · keep zooming out</p>
+  </div>
+</div>
+
+<!-- Interface -->
+<aside id="panel" class="panel ui" aria-label="Menu">
+  <div class="glass namecard"><strong id="p-name"></strong><span id="p-headline" class="muted"></span></div>
+  <div class="glass seg" role="group" aria-label="Filter the board">
+    <button type="button" data-filter="all" class="on" aria-pressed="true">All</button>
+    <button type="button" data-filter="work" aria-pressed="false">Work</button>
+  </div>
+  <nav class="glass goto" aria-label="Go to">
+    <span class="muted goto-label">Go to</span>
+    <button type="button" data-go="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg>Work</button>
+    <button type="button" data-go="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About me</button>
+    <button type="button" data-go="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Collection</button>
+    <button type="button" data-go="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM20 6l-8 7-8-7"/></svg>Contact</button>
+  </nav>
+  <div class="actions">
+    <button type="button" class="glass sq" id="btn-shuffle" data-tip="Shuffle" aria-label="Shuffle the references"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c5 0 6 10 11 10h3M18 14l3 3-3 3M3 17h4c1.5 0 2.6-.9 3.5-2M14 9c1-1.2 2.2-2 4-2h3M18 4l3 3-3 3"/></svg></button>
+    <button type="button" class="glass sq" id="btn-surprise" data-tip="Surprise me" aria-label="Jump to a random reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg></button>
+    <button type="button" class="glass sq" id="btn-archive" data-tip="Archive" aria-label="Open the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></button>
+    <button type="button" class="glass sq" id="btn-dark" data-tip="Dark mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+  </div>
+</aside>
+
+<div class="glass framing ui" role="group" aria-label="Framing">
+  <button type="button" id="btn-fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>See all</button>
+  <button type="button" id="btn-center" aria-label="Back to the center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+
+<div class="glass zoom" role="group" aria-label="Zoom">
+  <button type="button" id="zoom-out" aria-label="Zoom out (hold to keep zooming)">−</button>
+  <span id="zoom-label">100%</span>
+  <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+</div>
+
+<div id="toast" class="toast glass" role="status" hidden></div>
+
+<!-- Archive -->
+<section id="archive" class="archive" aria-label="Archive" hidden>
+  <div id="archive-scroll" class="archive-scroll">
+    <header class="archive-head">
+      <h1><button type="button" id="archive-back" class="crumb">← Renata</button> <span class="slash">/</span> Archive</h1>
+      <dl id="archive-info" class="archive-info"></dl>
+    </header>
+    <div id="archive-grid" class="masonry"></div>
+  </div>
+</section>
+
+<noscript><p style="padding:24px;font-family:sans-serif">This portfolio needs JavaScript to draw the board.</p></noscript>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

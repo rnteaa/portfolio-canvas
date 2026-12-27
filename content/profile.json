@@ -1,0 +1,116 @@
+{
+  "name": "Renata",
+  "headline": "Product designer · Brazil",
+  "about": {
+    "initials": "RR",
+    "name": "Renata Rodrigues",
+    "text": "Product designer in São Paulo. I care about how software feels to use: rhythm, clear feedback and the small details that build trust."
+  },
+  "section": {
+    "eyebrow": "Portfolio",
+    "title": "Selected work"
+  },
+  "status": {
+    "title": "Currently at Teachable",
+    "subtitle": "Senior Product Designer"
+  },
+  "place": {
+    "label": "São Paulo, BR"
+  },
+  "links": [
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "subtitle": "renatarnrodrigues",
+      "action": "Connect",
+      "url": "https://www.linkedin.com/in/renatarnrodrigues/"
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "subtitle": "PDF · English",
+      "action": "Download PDF",
+      "url": "https://renataportfolio.figma.site/assets/Renata_Resume_EN-CA-k-DV5.pdf"
+    },
+    {
+      "id": "contact",
+      "title": "renatarnrodrigues@gmail.com",
+      "subtitle": "Always up for a good coffee",
+      "action": "Copy email",
+      "email": "renatarnrodrigues@gmail.com"
+    }
+  ],
+  "experience": {
+    "title": "Experience",
+    "subtitle": "5+ years in product",
+    "jobs": [
+      {
+        "role": "Senior Product Designer",
+        "company": "Hotmart · 2026 — now",
+        "duration": "Now",
+        "highlights": [
+          "Teachable",
+          "Product and strategic design"
+        ]
+      },
+      {
+        "role": "Product Design Manager",
+        "company": "Skeelo · 2025 — 2026",
+        "duration": "1 yr 2 mos",
+        "highlights": [
+          "Led the product design team",
+          "Staff designer · Design Systems"
+        ]
+      },
+      {
+        "role": "Product Designer III",
+        "company": "Skeelo · 2024 — 2025",
+        "duration": "1 yr 3 mos",
+        "highlights": [
+          "Customizable Shelf: ~400% engagement",
+          "Journey mapping for B2B2C"
+        ]
+      },
+      {
+        "role": "Product Designer I → II",
+        "company": "UOL EdTech · 2021 — 2023",
+        "duration": "2 yrs 3 mos",
+        "highlights": [
+          "AI-powered Q&A feature",
+          "Redesigned sales funnel flows"
+        ]
+      },
+      {
+        "role": "UX Designer",
+        "company": "VS Datta Imagem · 2021",
+        "duration": "4 months",
+        "highlights": [
+          "First in-house designer",
+          "Unmoderated usability tests"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "title": "Teachable Checkout",
+      "year": "2026",
+      "subtitle": "When constraints were the protagonist",
+      "color": "#E0E7FF",
+      "accent": "#6366F1",
+      "url": "https://renataportfolio.figma.site/"
+    },
+    {
+      "title": "Design sprint",
+      "year": "2024",
+      "subtitle": "An offline event, turned into an in-app journey",
+      "color": "#FDE7C8",
+      "accent": "#F59E0B",
+      "url": "https://renataportfolio.figma.site/"
+    }
+  ],
+  "archive": {
+    "title": "Everything I keep, unfiltered",
+    "started": "2021"
+  }
+}
