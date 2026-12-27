@@ -61,14 +61,14 @@
   function portfolioPins(P) {
     var S = 215, at = function (c, r) { return { x: PORT.x + c * S, y: PORT.y + r * S }; }, pins = [];
     var add = function (id, kind, cell, w, h, html, extra) { pins.push(Object.assign({ id: id, kind: kind, group: 'port', w: w, h: h, html: html, rot: 0 }, at(cell[0], cell[1]), extra || {})); };
-    add('about', 'about', [0, 0], px(2), px(2), '<div class="fill about"><span class="avatar" aria-hidden="true">' + esc(P.about.initials) + '</span><span style="margin-top:auto"><span class="name">' + esc(P.about.name) + '</span><p>' + esc(P.about.text) + '</p></span></div>');
-    add('section', 'section', [2, 0], px(1), px(1), '<div class="fill section"><span class="k">' + esc(P.section.eyebrow) + '</span><span class="title">' + esc(P.section.title) + '</span></div>', { go: 'work', label: P.section.title });
+    add('about', 'about', [0, 0], px(2), px(2), '<div class="fill about"><span class="avatar" aria-hidden="true">' + esc(P.about.initials) + '</span><span style="margin-top:auto"><span class="name">' + esc(P.about.name) + '</span><p>' + esc(P.about.text) + '</p></span></div>', { view: true, label: 'About ' + P.about.name + ': open details' });
+    add('section', 'section', [2, 0], px(1), px(1), '<div class="fill section"><span class="k">' + esc(P.section.eyebrow) + '</span><span class="title">' + esc(P.section.title) + '</span></div>', { go: 'port', label: P.section.title + ': show the portfolio' });
     var L = {}; P.links.forEach(function (l) { L[l.id] = l; });
     var link = function (l, badge, inner) { return '<div class="fill link"><span class="icon" style="background:' + badge + '">' + inner + '</span><span class="t" style="' + (l.email ? 'font-size:21px;font-weight:700;letter-spacing:-.4px;word-break:break-all' : '') + '">' + esc(l.title) + '</span><span class="m">' + esc(l.subtitle) + '</span><span class="pillbtn' + (l.email ? ' dark' : '') + '" style="margin-top:auto">' + esc(l.action) + '</span></div>'; };
-    if (L.linkedin) add('linkedin', 'link', [3, 0], px(1), px(1), link(L.linkedin, 'var(--source-linkedin)', 'in'), { url: L.linkedin.url, label: 'LinkedIn' });
-    if (L.resume) add('resume', 'link', [4, 0], px(2), px(1), link(L.resume, 'var(--accent-resume)', '<svg viewBox="0 0 24 24"><path d="' + ICON.resume + '"/></svg>'), { url: L.resume.url, label: 'Resume, PDF' });
-    add('status', 'status', [2, 1], px(1), px(1), '<div class="fill status"><span class="dot" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:4px"><span class="title">' + esc(P.status.title) + '</span><span class="sub">' + esc(P.status.subtitle) + '</span></span></div>');
-    add('place', 'place', [3, 1], px(1), px(1), '<div class="fill place"><div class="map"></div><div class="water"></div><span class="pinpoint" aria-hidden="true"></span><span class="label">' + esc(P.place.label) + '</span></div>');
+    if (L.linkedin) add('linkedin', 'link', [3, 0], px(1), px(1), link(L.linkedin, 'var(--source-linkedin)', 'in'), { url: L.linkedin.url, label: 'LinkedIn', opens: 'Opening LinkedIn' });
+    if (L.resume) add('resume', 'link', [4, 0], px(2), px(1), link(L.resume, 'var(--accent-resume)', '<svg viewBox="0 0 24 24"><path d="' + ICON.resume + '"/></svg>'), { url: L.resume.url, label: 'Resume, PDF', opens: 'Opening the resume (PDF)' });
+    add('status', 'status', [2, 1], px(1), px(1), '<div class="fill status"><span class="dot" aria-hidden="true"></span><span style="display:flex;flex-direction:column;gap:4px"><span class="title">' + esc(P.status.title) + '</span><span class="sub">' + esc(P.status.subtitle) + '</span></span></div>', { url: P.status.url, label: P.status.title, opens: 'Opening Teachable' });
+    add('place', 'place', [3, 1], px(1), px(1), '<div class="fill place"><div class="map"></div><div class="water"></div><span class="pinpoint" aria-hidden="true"></span><span class="label">' + esc(P.place.label) + '</span></div>', { url: P.place.url, label: P.place.label + ', open in Maps', opens: 'Opening São Paulo in Maps' });
     if (L.contact) add('contact', 'link', [4, 1], px(2), px(1), link(L.contact, 'var(--ink)', '<svg viewBox="0 0 24 24"><path d="' + ICON.mail + '"/></svg>'), { email: L.contact.email, label: 'Copy email ' + L.contact.email });
     var jobs = P.experience.jobs, cv = '<div class="fill cv"><h2>' + esc(P.experience.title) + '<span>' + esc(P.experience.subtitle) + '</span></h2><div class="spine"></div>';
     jobs.forEach(function (j, i) {
@@ -77,7 +77,7 @@
         '<div class="job' + (now ? ' now' : '') + '" style="left:' + (left ? 28 : 492) + 'px;top:' + y + 'px"><div class="top"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="role">' + esc(j.role) + '</span><span class="m">' + esc(j.company) + '</span></span>' +
         '<span class="dur" style="background:' + (now ? '#FFFFFF' : left ? 'linear-gradient(90deg,#F8DCD3,#EEF6C9)' : 'linear-gradient(90deg,#D5EBF6,#E9DDF7)') + '">' + esc(j.duration) + '</span></div><ul>' + j.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></div>';
     });
-    add('cv', 'cv', [0, 2], 820, 820, cv + '</div>');
+    add('cv', 'cv', [0, 2], 820, 820, cv + '</div>', { view: true, label: 'Experience: open details' });
     P.cases.forEach(function (c, i) {
       add('case' + i, 'case', [4, 2 + i * 2], px(2), px(2), '<div class="fill case" style="background:' + esc(c.color) + '"><div class="phone" aria-hidden="true"><i style="height:10px;width:60px"></i><i style="height:90px;border-radius:14px;background:' + esc(c.accent) + '"></i><i style="height:8px;width:110px;background:#D6D3D1"></i><i style="height:8px;width:80px;background:#D6D3D1"></i></div>' +
         '<div class="caption"><span style="display:flex;flex-direction:column;gap:2px"><span class="k">Case · ' + esc(c.year) + '</span><span class="t">' + esc(c.title) + '</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON.arrow + '"/></svg></div></div>', { caseIndex: i, work: true, label: 'Case: ' + c.title });
@@ -129,7 +129,7 @@
         node = el(tag, 'pin' + (p.fresh ? ' new' : ''));
         node.dataset.id = p.id;
         if (tag === 'a') { node.href = p.url; node.target = '_blank'; node.rel = 'noopener'; }
-        var clickable = p.url || p.email || p.go || p.caseIndex != null || p.group === 'ref';
+        var clickable = p.url || p.email || p.go || p.view || p.caseIndex != null || p.group === 'ref';
         if (clickable && tag !== 'a') { node.setAttribute('role', 'button'); node.tabIndex = 0; }
         var label = p.group === 'ref' ? (p.ref.title + (p.ref.author ? ', ' + p.ref.author : '')) : (p.label || '');
         if (label) node.setAttribute('aria-label', label);
@@ -150,10 +150,11 @@
     var like = e.target.closest && e.target.closest('[data-like]');
     if (like) { e.preventDefault(); e.stopPropagation(); toggleLike(like.dataset.like); return; }
     if (justDragged) { e.preventDefault(); return; }
+    if (p.url) { toast(p.opens || ('Opening “' + (p.ref ? p.ref.title : p.label) + '”' + (p.ref && p.ref.source ? ' on ' + p.ref.source : ''))); return; }
     if (p.email) { copy(p.email); return; }
-    if (p.go) { setFilter('work'); go('work'); return; }
+    if (p.go) { go('port'); return; }
     if (p.caseIndex != null) { openCase(p.caseIndex); return; }
-    if (p.group === 'ref' && !p.url) openItem(p.ref);
+    if (p.view || p.group === 'ref') openView(p);
   }
   function toggleLike(k) {
     if (state.likes[k]) delete state.likes[k]; else state.likes[k] = 1;
@@ -208,6 +209,7 @@
   function find(id) { return state.pins.filter(function (p) { return p.id === id; })[0]; }
   function go(where) {
     if (where === 'work') return animateTo(frame(boundsOf(state.pins.filter(function (p) { return p.work || p.id === 'section'; })), 70, 1));
+    if (where === 'port') return animateTo(frame(PORT, 60, 1));
     if (where === 'about') return focusOn(find('about'));
     if (where === 'contact') return focusOn(find('contact'));
     if (where === 'collection') { var r = state.pins.filter(function (p) { return p.group === 'ref'; }); if (r.length) animateTo(frame(boundsOf(r), 60, 1)); }
@@ -317,7 +319,7 @@
     all.forEach(function (r) {
       var wrap = r.url ? el('a') : el('div');
       if (r.url) { wrap.href = r.url; wrap.target = '_blank'; wrap.rel = 'noopener'; wrap.setAttribute('aria-label', r.title); }
-      else { wrap.setAttribute('role', 'button'); wrap.tabIndex = 0; wrap.setAttribute('aria-label', r.title); wrap.addEventListener('click', function () { openItem(r); }); wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') openItem(r); }); }
+      else { wrap.setAttribute('role', 'button'); wrap.tabIndex = 0; wrap.setAttribute('aria-label', r.title); var open = function () { openView(find('r:' + keyOf(r)) || { id: 'r:' + keyOf(r), group: 'ref', ref: r }); }; wrap.addEventListener('click', open); wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); }); }
       wrap.innerHTML = tileHTML(r); grid.appendChild(wrap);
     });
     var A = state.profile.archive, onBoard = boardRefs().length;
@@ -374,7 +376,7 @@
   var lastFocus = null;
   function showSheet(html) {
     if ($('#sheet').hidden) lastFocus = document.activeElement;
-    var s = $('#sheet'); s.innerHTML = html; s.hidden = false; $('#sheet-bg').hidden = false;
+    var s = $('#sheet'); s.classList.remove('viewer'); s.innerHTML = html; s.hidden = false; $('#sheet-bg').hidden = false;
     var b = s.querySelector('.x'); if (b) b.focus();
     $$('#sheet [data-close]').forEach(function (x) { x.addEventListener('click', closeSheet); });
   }
@@ -392,11 +394,36 @@
     $('#next-case').addEventListener('click', function () { openCase((i + 1) % state.profile.cases.length); });
     $('#like-case').addEventListener('click', function () { toggleLike(k); });
   }
-  function openItem(r) {
+  // Folha de detalhes (como o "viewer" do protótipo): About, Experience, notas, citações e refs sem link.
+  var KIND = { about: 'ABOUT', cv: 'EXPERIENCE', quote: 'QUOTE', note: 'NOTE', book: 'BOOK', article: 'ARTICLE', link: 'LINK' };
+  function viewable() { return state.pins.filter(function (q) { return q.view || (q.group === 'ref' && !q.url); }); }
+  function openView(p) {
     state.sheetCase = null;
-    var body = r.type === 'quote' ? '<div class="quote"><mark>' + esc(r.title) + '</mark></div>' : '<div class="note">' + esc(r.title) + '</div>';
-    showSheet('<div class="body" style="padding:40px 44px"><div class="head"><span class="kick" id="sheet-title">' + (r.type === 'quote' ? 'QUOTE' : r.type === 'note' ? 'NOTE' : 'LINK') + (r.saved ? ' · SAVED ' + esc(r.saved.slice(0, 10)) : '') + '</span>' + X + '</div>' + body + '<div class="sig" style="font-size:13px">' + signature(r) + '</div>' + (r.url ? '<div class="row"><a class="cta" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open source ↗</a></div>' : '') + '</div>');
+    var P = state.profile, r = p.ref, kind = r ? r.type : p.kind, k = r ? keyOf(r) : 'pin:' + p.id, liked = !!state.likes[k];
+    var title, sub = '', body = '', extra = '', action = '';
+    if (kind === 'about') { title = P.about.name; sub = P.headline; body = P.about.bio || P.about.text; }
+    else if (kind === 'cv') {
+      title = P.experience.title; sub = P.experience.subtitle; body = P.experience.summary || '';
+      extra = '<div class="jobs">' + P.experience.jobs.map(function (j) { return '<div class="jobrow"><span><strong>' + esc(j.role) + '</strong><span class="muted">' + esc(j.company) + '</span></span><span class="muted">' + esc(j.duration) + '</span></div>'; }).join('') + '</div>';
+      var res = P.links.filter(function (l) { return l.id === 'resume'; })[0];
+      if (res) action = '<a class="cta" href="' + esc(res.url) + '" target="_blank" rel="noopener">Download résumé (PDF)</a>';
+    } else if (kind === 'quote') { title = ''; body = ''; extra = '<div class="quote"><mark>' + esc(r.title) + '</mark></div><div class="sig" style="font-size:13px">' + signature(r) + '</div>'; action = '<button type="button" class="cta" id="copy-quote">Copy quote</button>'; }
+    else if (kind === 'note') { title = ''; extra = '<div class="note">' + esc(r.title) + '</div><div class="sig" style="font-size:13px">' + signature(r) + '</div>'; }
+    else { title = r.title; sub = r.author || ''; body = r.description || ''; }
+    var tone = kind === 'quote' ? ' tone-quote' : kind === 'note' ? ' tone-note' : '';
+    showSheet('<div class="vhead' + tone + '"><div class="head"><span class="kick" id="sheet-title">' + (KIND[kind] || String(kind).toUpperCase()) + (r && r.saved ? ' · SAVED ' + esc(r.saved.slice(0, 10)) : '') + '</span>' +
+      '<div style="display:flex;gap:8px"><button type="button" class="ghost likebtn' + (liked ? ' on' : '') + '" id="like-view" aria-pressed="' + liked + '" aria-label="' + (liked ? 'Remove like' : 'Like') + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="' + (liked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="' + ICON.heart + '"/></svg>' + likeCount(k) + '</button>' + X + '</div></div>' +
+      (title ? '<h2 class="vtitle">' + esc(title) + '</h2>' : '') + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>' +
+      '<div class="body vbody">' + (body ? '<p class="vtext">' + esc(body) + '</p>' : '') + extra + (action ? '<div class="row">' + action + '</div>' : '') +
+      '<div class="row nav"><button type="button" class="ghost" id="v-prev">← Previous</button><button type="button" class="ghost" id="v-next">Next →</button></div></div>');
+    $('#sheet').classList.add('viewer');
+    var list = viewable(), i = list.indexOf(p);
+    $('#v-prev').addEventListener('click', function () { openView(list[(i - 1 + list.length) % list.length]); });
+    $('#v-next').addEventListener('click', function () { openView(list[(i + 1) % list.length]); });
+    $('#like-view').addEventListener('click', function () { toggleLike(k); openView(p); });
+    var cq = $('#copy-quote'); if (cq) cq.addEventListener('click', function () { var t = r.title + ' — ' + (r.author || ''); if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Quote copied'); }, function () { toast('Could not copy'); }); });
   }
+
 
   // ---------- ordenar por cor ----------
   function colorOf(r) {

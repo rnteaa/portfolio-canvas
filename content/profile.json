@@ -4,7 +4,8 @@
   "about": {
     "initials": "RR",
     "name": "Renata Rodrigues",
-    "text": "Product designer in São Paulo. I care about how software feels to use: rhythm, clear feedback and the small details that build trust."
+    "text": "Product designer in São Paulo. I care about how software feels to use: rhythm, clear feedback and the small details that build trust.",
+    "bio": "From Biotechnology to Graphic Design to Digital Product Design: a path shaped by curiosity, systems thinking and an obsession with detail. Today I help reshape the way people teach and learn at Teachable, designing interfaces, design systems and payment tools, and prototyping in high fidelity with a touch of AI in the workflow. Outside of work I read, swim and build things just to understand them better."
   },
   "section": {
     "eyebrow": "Portfolio",
@@ -12,10 +13,12 @@
   },
   "status": {
     "title": "Currently at Teachable",
-    "subtitle": "Senior Product Designer"
+    "subtitle": "Senior Product Designer",
+    "url": "https://www.teachable.com/"
   },
   "place": {
-    "label": "São Paulo, BR"
+    "label": "São Paulo, BR",
+    "url": "https://maps.google.com/?q=S%C3%A3o+Paulo"
   },
   "links": [
     {
@@ -89,7 +92,8 @@
           "Unmoderated usability tests"
         ]
       }
-    ]
+    ],
+    "summary": "From interface design to user research, always close to the people who use the product every day."
   },
   "cases": [
     {

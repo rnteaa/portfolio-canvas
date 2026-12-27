@@ -245,3 +245,21 @@ body.edge-on .edge-hint{opacity:1}
 .framing{right:219px;bottom:35px}
 /* Archive é só scroll: sem zoom de pinça */
 .archive,.archive *{touch-action:pan-y}
+/* Folha de detalhes (About, Experience, notas, citações) */
+.sheet.viewer{width:min(560px,calc(100vw - 32px))}
+.sheet .vhead{padding:26px 30px 20px;background:var(--canvas);display:flex;flex-direction:column;gap:6px}
+.sheet .vhead.tone-quote{background:#FBF5DD}.sheet .vhead.tone-note{background:#F7F6F3}
+.sheet .vhead .head{align-items:center}
+.sheet .vtitle{margin:4px 0 0;font:700 30px/1.1 var(--font-sans);letter-spacing:-.6px}
+.sheet .vbody{padding:24px 30px 30px;gap:16px}
+.sheet .vtext{margin:0;font:400 15px/1.6 var(--font-sans);opacity:.85;white-space:pre-line}
+.sheet .jobs{display:flex;flex-direction:column}
+.sheet .jobrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(120,113,108,.18);font-size:13px}
+.sheet .jobrow>span:first-child{display:flex;flex-direction:column;gap:2px}.sheet .jobrow strong{font-size:15px;font-weight:600}
+.sheet .row.nav{border-top:1px solid rgba(120,113,108,.18);padding-top:14px}
+.sheet .row.nav .ghost{height:40px;font-size:13px}
+.sheet .likebtn{height:36px;border-radius:999px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px}
+.sheet .likebtn.on{color:#E11D48;border-color:#FECDD3;background:#FFE4E6}
+.sheet.viewer .x{width:36px;height:36px}
+.sheet .vbody .quote{font-size:28px}
+.pin[role=button],.pin[href]{cursor:pointer}
