@@ -332,7 +332,7 @@
   function openArchive() {
     if (state.over < 1) { cancelAnimationFrame(camAnim); state.cam.z = Z_MIN; applyCam(); return animOver(1, openArchive); }
     var a = $('#archive');
-    state.open = true;
+    state.open = true; document.body.classList.add('arch');
     a.hidden = false; a.classList.remove('peek'); a.style.opacity = '1'; a.style.transform = 'none';
     document.body.classList.remove('edge-on');
     $('#archive-scroll').scrollTop = 0; $('#archive-float').classList.remove('on');
@@ -353,7 +353,7 @@
     if (dur && viewport.animate) viewport.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: dur + 120, easing: 'cubic-bezier(.22,1,.36,1)' });
     setTimeout(function () {
       a.hidden = true; a.style.transition = ''; a.style.pointerEvents = ''; a.style.opacity = ''; a.style.transform = '';
-      state.open = false; closing = false; applyCam();
+      state.open = false; closing = false; document.body.classList.remove('arch'); applyCam();
     }, dur + 20);
   }
   // Archive é rolagem: bloqueia zoom do navegador (Ctrl/⌘ + scroll, pinça no trackpad e no Safari)
@@ -506,60 +506,86 @@
   function setTheme(t) { document.documentElement.setAttribute('data-theme', t); $('#btn-dark').setAttribute('aria-pressed', t === 'dark'); store('mosaico-theme', t); drawMini(); }
   $('#btn-dark').addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
 
-  // ---------- player (som gerado no navegador, sem arquivos de áudio) ----------
-  var ac = null, snd = null;
+  // ---------- player (YouTube) ----------
+  // A música vem do YouTube (content/profile.json → music: [{ "youtube": "ID" }]).
+  // Regra do YouTube: o vídeo precisa ficar visível (mín. 200×200 px) enquanto toca,
+  // por isso ele aparece numa "capa" quadrada logo abaixo do player.
+  var yt = null, ytReady = false, ytWant = false, ytMeta = {};
   function tracks() { return (state.profile && state.profile.music) || []; }
-  function audioStart() {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      audioStop();
-      ac = ac || new AC(); if (ac.resume) ac.resume();
-      var master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(master);
-      var oscs = [];
-      tracks()[state.track].notes.forEach(function (f, i) {
-        [0, 1].forEach(function (d) {
-          var o = ac.createOscillator(), g = ac.createGain();
-          o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = d ? 6 : -6;
-          g.gain.value = 0.16 / (i + 1);
-          var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.08 + i * 0.05; lg.gain.value = 0.06 / (i + 1);
-          lfo.connect(lg); lg.connect(g.gain); lfo.start();
-          o.connect(g); g.connect(lp); o.start(); oscs.push(o, lfo);
-        });
-      });
-      snd = { master: master, oscs: oscs }; audioVol();
-    } catch (e) {}
+  function cur() { return tracks()[state.track] || {}; }
+  function ytLoad(cb) {
+    if (window.YT && window.YT.Player) return cb();
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) prev(); cb(); };
+    if (!document.getElementById('yt-api')) { var sc = document.createElement('script'); sc.id = 'yt-api'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
   }
-  function audioVol() { if (!snd || !ac) return; var v = state.muted ? 0 : state.vol / 100 * 0.35; try { snd.master.gain.setTargetAtTime(v, ac.currentTime, 0.25); } catch (e) {} }
-  function audioStop() {
-    var s = snd; snd = null; if (!s) return;
-    try { s.master.gain.setTargetAtTime(0, ac.currentTime, 0.15); } catch (e) {}
-    setTimeout(function () { s.oscs.forEach(function (o) { try { o.stop(); } catch (e) {} }); try { s.master.disconnect(); } catch (e) {} }, 600);
+  function ytEnsure() {
+    if (yt) return;
+    yt = 'loading';
+    ytLoad(function () {
+      yt = new YT.Player('yt-frame', {
+        width: 220, height: 220, videoId: cur().youtube,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 0, disablekb: 1 },
+        events: {
+          onReady: function () { ytReady = true; ytVol(); ytInfo(); if (ytWant) yt.playVideo(); },
+          onStateChange: function (e) {
+            ytInfo();
+            if (e.data === YT.PlayerState.PLAYING) state.playing = true;
+            else if (e.data === YT.PlayerState.PAUSED) state.playing = false;
+            else if (e.data === YT.PlayerState.ENDED) { if (tracks().length > 1) return step(1); state.playing = false; }
+            drawPlayer();
+          },
+          onError: function () { state.playing = false; ytMeta[cur().youtube] = { title: 'This video can’t play here', author: 'Open it on YouTube' }; drawPlayer(); }
+        }
+      });
+    });
+  }
+  function ytInfo() {
+    try { var d = yt.getVideoData(); if (d && d.title) ytMeta[d.video_id || cur().youtube] = { title: d.title, author: d.author }; } catch (e) {}
+  }
+  function ytVol() { if (!ytReady) return; try { yt.setVolume(state.vol); if (state.muted || state.vol === 0) yt.mute(); else yt.unMute(); } catch (e) {} }
+  function play() { ytWant = true; state.sleeve = true; ytEnsure(); if (ytReady) yt.playVideo(); state.playing = true; drawPlayer(); }
+  function pause() { ytWant = false; if (ytReady) try { yt.pauseVideo(); } catch (e) {} state.playing = false; drawPlayer(); }
+  function step(d) {
+    var n = tracks().length; if (!n) return;
+    if (n === 1) { if (ytReady) yt.seekTo(0, true); return; }
+    state.track = (state.track + d + n) % n;
+    if (ytReady) { if (state.playing) yt.loadVideoById(cur().youtube); else yt.cueVideoById(cur().youtube); }
+    drawPlayer();
   }
   function drawPlayer() {
-    var t = tracks()[state.track]; if (!t) { $('#player').hidden = true; return; }
+    var t = cur(); if (!t.youtube) { $('#player').hidden = true; return; }
+    var m = ytMeta[t.youtube] || {}, name = m.title || t.name || 'Music', who = m.author || t.artist || 'YouTube';
+    var showSleeve = state.playing || (state.playerOpen && state.sleeve);
     $('#player').classList.toggle('open', state.playerOpen);
     $('#player-controls').hidden = !state.playerOpen;
     $('#player-toggle').setAttribute('aria-expanded', state.playerOpen);
-    $('#player-toggle').setAttribute('aria-label', state.playerOpen ? 'Close player controls' : 'Music: ' + t.name + '. Open player controls');
+    $('#player-toggle').setAttribute('aria-label', state.playerOpen ? 'Close player controls' : 'Music: ' + name + '. Open player controls');
     $('#disc').classList.toggle('on', state.playing);
-    $('#disc-label').style.background = t.label;
-    $('#track-name').textContent = t.name;
-    $('#track-status').textContent = t.artist + (state.playing ? (state.muted ? ' · muted' : '') : ' · paused');
+    $('#disc-label').style.background = 'center / cover url("https://i.ytimg.com/vi/' + t.youtube + '/mqdefault.jpg"), #F59E0B';
+    $('#track-name').textContent = name;
+    $('#track-status').textContent = who + (state.playing ? (state.muted ? ' · muted' : '') : ' · paused');
     $('#eq').classList.toggle('on', state.playing && !state.playerOpen);
     $('#play').setAttribute('aria-label', state.playing ? 'Pause' : 'Play');
     $('#play-icon').setAttribute('d', state.playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 5v14l12-7Z');
-    $('#spotify').href = t.url;
+    $('#spotify').href = 'https://www.youtube.com/watch?v=' + t.youtube;
+    $('#spotify').setAttribute('aria-label', 'Open this video on YouTube');
+    var single = tracks().length < 2;
+    $('#prev').setAttribute('aria-label', single ? 'Restart' : 'Previous track');
+    $('#next').disabled = single; $('#next').style.opacity = single ? '.35' : '';
     $('#mute').setAttribute('aria-label', state.muted ? 'Unmute' : 'Mute');
     $('#wave').style.display = state.muted || state.vol === 0 ? 'none' : '';
     $('#vol').value = state.muted ? 0 : state.vol;
+    $('#yt-sleeve').hidden = !showSleeve;
+    $('#yt-sleeve').setAttribute('aria-hidden', showSleeve ? 'false' : 'true');
   }
   $('#player-toggle').addEventListener('click', function () { state.playerOpen = !state.playerOpen; drawPlayer(); });
-  $('#play').addEventListener('click', function () { state.playing = !state.playing; if (state.playing) audioStart(); else audioStop(); drawPlayer(); });
-  $('#prev').addEventListener('click', function () { state.track = (state.track + tracks().length - 1) % tracks().length; if (state.playing) audioStart(); drawPlayer(); });
-  $('#next').addEventListener('click', function () { state.track = (state.track + 1) % tracks().length; if (state.playing) audioStart(); drawPlayer(); });
-  $('#mute').addEventListener('click', function () { state.muted = !state.muted; if (!state.muted && state.vol === 0) state.vol = 40; audioVol(); drawPlayer(); });
-  $('#vol').addEventListener('input', function () { state.vol = +this.value; state.muted = false; audioVol(); drawPlayer(); });
+  $('#play').addEventListener('click', function () { if (state.playing) pause(); else play(); });
+  $('#prev').addEventListener('click', function () { step(-1); });
+  $('#next').addEventListener('click', function () { step(1); });
+  $('#mute').addEventListener('click', function () { state.muted = !state.muted; if (!state.muted && state.vol === 0) state.vol = 40; ytVol(); drawPlayer(); });
+  $('#vol').addEventListener('input', function () { state.vol = +this.value; state.muted = false; ytVol(); drawPlayer(); });
+  $('#yt-close').addEventListener('click', function () { pause(); state.sleeve = false; drawPlayer(); });
 
   // ---------- gestos ----------
   var drag = null, pointers = {}, pinch = null, justDragged = false, hold = null;

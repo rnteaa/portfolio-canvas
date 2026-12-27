@@ -127,40 +127,7 @@
   },
   "music": [
     {
-      "name": "days of gold",
-      "artist": "xander., Lucid Keys",
-      "url": "https://open.spotify.com/track/5aMSDZK2GEsItrX691L48u",
-      "label": "radial-gradient(circle at 35% 35%, #FDE68A, #F59E0B)",
-      "notes": [
-        196,
-        246.94,
-        293.66,
-        392
-      ]
-    },
-    {
-      "name": "better days",
-      "artist": "steezy prime, Devon Rea, fnonose",
-      "url": "https://open.spotify.com/track/1VXyY0aDTyYoS02G46U1As",
-      "label": "radial-gradient(circle at 35% 35%, #BAE6FD, #38BDF8)",
-      "notes": [
-        174.61,
-        220,
-        261.63,
-        329.63
-      ]
-    },
-    {
-      "name": "Whispers of Eden",
-      "artist": "Nogymx",
-      "url": "https://open.spotify.com/track/5GANnWZHifLO3LDX2bV482",
-      "label": "radial-gradient(circle at 35% 35%, #BBF7D0, #4ADE80)",
-      "notes": [
-        146.83,
-        220,
-        277.18,
-        329.63
-      ]
+      "youtube": "4t4AQ15yj1M"
     }
   ]
 }

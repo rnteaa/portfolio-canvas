@@ -103,6 +103,6 @@ As decisões visuais estão no design system **Mosaico**. Quando algo mudar de f
 - **Ações**: Add (nota, citação ou link — só na tela de quem visita, não salva), Shuffle, ordenar por cor e Surprise.
 - **Cases**: clique abre a folha com Context / Process / Outcome e "Next case".
 - **Likes**: o coração de cada referência fica salvo no navegador de quem visita.
-- **Player**: som ambiente gerado no próprio navegador (sem arquivos de áudio), com link para a faixa no Spotify. Edite `music` em `content/profile.json`.
+- **Player**: toca vídeos do YouTube. Troque ou adicione músicas em `music` no `content/profile.json` (ex.: `{ "youtube": "4t4AQ15yj1M" }`, o código depois de `v=` no link). Título e canal aparecem sozinhos. Pela regra do YouTube, o vídeo fica visível numa capa de 220×220 enquanto toca.
 - **Borda do mapa → Archive**: no zoom mínimo aparecem as 7 últimas referências salvas; continuar afastando (ou segurar o "−") leva ao Archive. Esc volta.
 - **Dark mode**, salvo no navegador.
