@@ -386,7 +386,27 @@
   }
   // Archive é rolagem: bloqueia zoom do navegador (Ctrl/⌘ + scroll, pinça no trackpad e no Safari)
   $('#archive').addEventListener('wheel', function (e) { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
-  ['gesturestart', 'gesturechange'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
+  // Safari (trackpad do Mac) manda a pinça como gesturestart/gesturechange, não como Ctrl + scroll.
+  // Antes só bloqueávamos esses eventos, por isso a pinça parecia travada no Safari. Agora eles dão zoom no board.
+  var gz = null;
+  document.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+    if (state.open || pinch) return;
+    gz = { s: 1 }; cancelAnimationFrame(camAnim);
+  }, { passive: false });
+  document.addEventListener('gesturechange', function (e) {
+    e.preventDefault();
+    if (!gz || state.open || pinch) return;
+    var f = e.scale / gz.s; gz.s = e.scale;
+    if (!isFinite(f) || f <= 0) return;
+    var cx = e.clientX || innerWidth / 2, cy = e.clientY || innerHeight / 2;
+    if (atMin() && (f < 1 || state.over > 0)) { scrub((1 - f) * 0.9); return; }
+    zoomAt(state.cam.z * f, cx, cy);
+  }, { passive: false });
+  document.addEventListener('gestureend', function (e) {
+    e.preventDefault();
+    if (gz) { gz = null; clearTimeout(settleT); settleT = setTimeout(settle, 120); }
+  }, { passive: false });
   document.addEventListener('touchmove', function (e) { if (state.open && e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener('keydown', function (e) {
     if (!(e.ctrlKey || e.metaKey) || !/^(=|\+|-|_|0)$/.test(e.key)) return;
@@ -648,8 +668,10 @@
   window.addEventListener('pointercancel', endPointer);
   viewport.addEventListener('wheel', function (e) {
     e.preventDefault();
+    // normaliza: Firefox pode mandar o scroll em linhas ou páginas, não em pixels
+    var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, ddx = e.deltaX * unit, ddy = e.deltaY * unit;
     if (e.ctrlKey || e.metaKey) {
-      var f = Math.exp(-e.deltaY * 0.01);
+      var f = Math.exp(-Math.max(-60, Math.min(60, ddy)) * 0.01);
       if (atMin() && (f < 1 || state.over > 0)) { scrub((1 - f) * 0.9); return; }
       cancelAnimationFrame(camAnim);
       zoomAt(state.cam.z * f, e.clientX, e.clientY);
@@ -657,7 +679,7 @@
       if (state.over > 0) return;
       cancelAnimationFrame(camAnim);
       if (state.filter === 'work') setFilter('all');
-      state.cam.x -= e.deltaX; state.cam.y -= e.deltaY; applyCam();
+      state.cam.x -= ddx; state.cam.y -= ddy; applyCam();
     }
   }, { passive: false });
 
