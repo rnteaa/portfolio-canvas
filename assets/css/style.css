@@ -129,6 +129,16 @@ body.edge-on .edge-hint{opacity:1}
 .archive-scroll{position:absolute;inset:0;overflow:auto}
 .archive-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:28px 36px 40px}
 .archive-head h1{margin:0;font:700 22px var(--font-sans);letter-spacing:-.4px}
+.archive-left{display:flex;flex-direction:column;gap:18px}
+.archive-filter{display:flex;flex-wrap:wrap;gap:4px 22px;font:500 13px var(--font-sans)}
+.archive-filter button{border:0;background:none;padding:6px 0;margin:0;font:inherit;color:#9A9A9A;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px;position:relative;transition:color .2s ease}
+.archive-filter button:hover{color:inherit}
+.archive-filter button .n{font-size:10px;font-weight:500;font-variant-numeric:tabular-nums;opacity:.8}
+.archive-filter button[aria-pressed="true"]{color:inherit}
+.archive-filter button[aria-pressed="true"]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;border-radius:1px}
+.archive-filter button:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+[data-theme="dark"] .archive-filter button{color:#77777C}
+[data-theme="dark"] .archive-filter button:hover,[data-theme="dark"] .archive-filter button[aria-pressed="true"]{color:#F5F5F4}
 .crumb{border:0;background:none;padding:0;font:inherit;color:#9A9A9A;cursor:pointer}.crumb:hover{color:inherit}
 .slash{color:#9A9A9A}
 .archive-info{margin:0;width:220px;font:400 11px var(--font-sans);color:#555}

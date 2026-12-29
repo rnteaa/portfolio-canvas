@@ -25,7 +25,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var state = {
     cam: { x: 0, y: 0, z: 1 }, pins: [], refs: [], extra: [], profile: null, bounds: PORT,
-    over: 0, open: false, rainbow: false, filter: 'all', likes: {}, colors: {},
+    over: 0, open: false, rainbow: false, filter: 'all', archFilter: 'all', likes: {}, colors: {},
     track: 0, playing: false, vol: 20, muted: false, playerOpen: false, n: 0, sheetCase: null
   };
 
@@ -320,6 +320,7 @@
     var all = state.refs.concat(state.extra).sort(bySaved);
     all.forEach(function (r) {
       var wrap = r.url ? el('a') : el('div');
+      wrap.dataset.type = r.type;
       if (r.url) { wrap.href = r.url; wrap.target = '_blank'; wrap.rel = 'noopener'; wrap.setAttribute('aria-label', r.title); }
       else { wrap.setAttribute('role', 'button'); wrap.tabIndex = 0; wrap.setAttribute('aria-label', r.title); var open = function () { openView(find('r:' + keyOf(r)) || { id: 'r:' + keyOf(r), group: 'ref', ref: r }); }; wrap.addEventListener('click', open); wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); }); }
       wrap.innerHTML = tileHTML(r); grid.appendChild(wrap);
@@ -328,6 +329,33 @@
     $('#archive-info').innerHTML = [['Info', ''], [A.title, ''], ['Started', A.started], ['Modified', 'today'], ['Length', all.length], ['On the board', onBoard]]
       .map(function (row) { return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>'; }).join('');
     $('#float-count').textContent = '· ' + all.length;
+    buildArchFilter(all);
+  }
+  // Filtro do Archive: tipos presentes na coleção, com contagem; "All" mostra tudo
+  var FILTER_LABEL = { book: 'Books', article: 'Articles', quote: 'Quotes', note: 'Notes', link: 'Links', image: 'Images' };
+  var FILTER_ORDER = ['book', 'article', 'quote', 'note', 'link', 'image'];
+  function buildArchFilter(all) {
+    var nav = $('#archive-filter'), counts = {};
+    all.forEach(function (r) { counts[r.type] = (counts[r.type] || 0) + 1; });
+    var types = Object.keys(counts).sort(function (a, b) { return (FILTER_ORDER.indexOf(a) + 99 * (FILTER_ORDER.indexOf(a) < 0)) - (FILTER_ORDER.indexOf(b) + 99 * (FILTER_ORDER.indexOf(b) < 0)); });
+    if (!counts[state.archFilter]) state.archFilter = 'all';
+    var items = [['all', 'All', all.length]].concat(types.map(function (t) { return [t, FILTER_LABEL[t] || (t.charAt(0).toUpperCase() + t.slice(1) + 's'), counts[t]]; }));
+    nav.innerHTML = items.map(function (it) { return '<button type="button" data-filter="' + esc(it[0]) + '" aria-pressed="' + (state.archFilter === it[0]) + '">' + esc(it[1]) + '<span class="n">' + it[2] + '</span></button>'; }).join('');
+    $$('#archive-filter button').forEach(function (b) { b.addEventListener('click', function () { setArchFilter(b.dataset.filter); }); });
+    setArchFilter(state.archFilter, true);
+  }
+  function setArchFilter(f, quiet) {
+    state.archFilter = f;
+    var shown = 0;
+    $$('#archive-filter button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+    $$('#archive-grid > *').forEach(function (t) {
+      var on = f === 'all' || t.dataset.type === f;
+      if (on) shown++;
+      if (on && t.hidden && !quiet && !reduceMotion && t.animate) { t.hidden = false; t.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); }
+      else t.hidden = !on;
+    });
+    $('#float-count').textContent = '· ' + shown;
+    if (!quiet) { var sc = $('#archive-scroll'), head = $('#archive-head'); if (sc.scrollTop > head.offsetHeight) sc.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }
   }
   function openArchive() {
     if (state.over < 1) { cancelAnimationFrame(camAnim); state.cam.z = Z_MIN; applyCam(); return animOver(1, openArchive); }
