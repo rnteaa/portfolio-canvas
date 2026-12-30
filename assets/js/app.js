@@ -116,7 +116,7 @@
   function build(seed, order) {
     var list = order || boardRefs().sort(bySaved);
     state.pins = portfolioPins(state.profile).concat(scatter(list, seed || 7));
-    state.bounds = boundsOf(state.pins);
+    state.bounds = boundsOf(state.pins); updateZMin();
     render(); drawMini();
   }
 
@@ -245,15 +245,26 @@
   });
 
   // ---------- Borda do mapa → Archive ----------
+  // No celular o board inteiro não cabia no zoom mínimo fixo (17%): o mínimo agora acompanha o tamanho da tela
+  function updateZMin() {
+    var b = state.bounds;
+    if (!b || !b.w) return;
+    var fit = Math.min((innerWidth - 24) / b.w, (innerHeight - 24) / b.h);
+    Z_MIN = isMobile() ? Math.max(0.05, Math.min(0.17, fit * 0.9)) : 0.17;
+  }
+  function isMobile() { return innerWidth <= 700; }
   function atMin() { return state.cam.z <= Z_MIN + 0.0005; }
   var SPOTS = [[-50, 170, -8], [560, -130, 5], [1240, 500, -6], [1010, -110, 7], [-40, 640, 6], [720, 820, -4], [300, 860, 5]];
+  // no celular (retrato) os cards ficam menores e espiam pelas bordas, deixando o centro livre para a mensagem
+  var SPOTS_M = [[-0.16, 0.06, -8], [0.62, 0.02, 6], [-0.2, 0.62, 6], [0.68, 0.66, -6], [0.04, 0.86, -4]];
   var bump = 0;
   function buildEdge() {
     var box = $('#edge-cards'); box.innerHTML = '';
-    var W = innerWidth, H = innerHeight, sx = W / 1440, sy = H / 1000;
-    state.refs.concat(state.extra).sort(bySaved).slice(0, EDGE_COUNT).forEach(function (r, i) {
-      var s = SPOTS[i], x = s[0] * sx, y = s[1] * sy, cx = x + 120 - W / 2, cy = y + 160 - H / 2, n = Math.hypot(cx, cy) || 1;
-      var card = el('div', 'edge-card', tileHTML(r, true));
+    var W = innerWidth, H = innerHeight, sx = W / 1440, sy = H / 1000, mob = isMobile();
+    state.refs.concat(state.extra).sort(bySaved).slice(0, mob ? SPOTS_M.length : EDGE_COUNT).forEach(function (r, i) {
+      var s = mob ? SPOTS_M[i] : SPOTS[i], x = mob ? s[0] * W : s[0] * sx, y = mob ? s[1] * H : s[1] * sy;
+      var hw = mob ? 66 : 120, hh = mob ? 90 : 160, cx = x + hw - W / 2, cy = y + hh - H / 2, n = Math.hypot(cx, cy) || 1;
+      var card = el('div', 'edge-card', '<div class="ec-in">' + tileHTML(r, true) + '</div>');
       card.style.left = x + 'px'; card.style.top = y + 'px';
       card.dataset.dx = cx / n; card.dataset.dy = cy / n; card.dataset.r = s[2];
       box.appendChild(card);
@@ -429,8 +440,30 @@
     var s = $('#sheet'); s.classList.remove('viewer'); s.innerHTML = html; s.hidden = false; $('#sheet-bg').hidden = false;
     var b = s.querySelector('.x'); if (b) b.focus();
     $$('#sheet [data-close]').forEach(function (x) { x.addEventListener('click', closeSheet); });
+    s.style.transform = ''; s.style.transition = '';
   }
-  function closeSheet() { $('#sheet').hidden = true; $('#sheet-bg').hidden = true; state.sheetCase = null; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  // Bottom sheet no celular: arrastar para baixo fecha
+  (function () {
+    var s = $('#sheet'), sy = null, dy = 0, scroller = null;
+    s.addEventListener('touchstart', function (e) {
+      if (!isMobile() || e.touches.length !== 1) return;
+      scroller = e.target.closest ? e.target.closest('.body') : null;
+      if (scroller && scroller.scrollTop > 0) { sy = null; return; }
+      sy = e.touches[0].clientY; dy = 0; s.style.transition = 'none';
+    }, { passive: true });
+    s.addEventListener('touchmove', function (e) {
+      if (sy == null) return;
+      dy = Math.max(0, e.touches[0].clientY - sy);
+      if (dy > 0) { s.style.transform = 'translateY(' + dy + 'px)'; if (e.cancelable) e.preventDefault(); }
+    }, { passive: false });
+    s.addEventListener('touchend', function () {
+      if (sy == null) return;
+      sy = null; s.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1)';
+      if (dy > 110) { s.style.transform = 'translateY(100%)'; setTimeout(closeSheet, 240); }
+      else s.style.transform = '';
+    });
+  })();
+  function closeSheet() { $('#sheet').style.transform = ''; $('#sheet').hidden = true; $('#sheet-bg').hidden = true; state.sheetCase = null; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   $('#sheet-bg').addEventListener('click', closeSheet);
   var X = '<button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON.close + '"/></svg></button>';
   function openCase(i) {
@@ -529,7 +562,7 @@
       var sz = SIZE[TYPE_SIZE[r.type] || 's'], w = px(sz[0]), h = px(sz[1]), c = state.cam;
       state.pins.push({ id: 'r:' + keyOf(r), kind: r.type, group: 'ref', ref: r, w: w, h: h, rot: 0, fresh: true,
         x: Math.round((innerWidth / 2 + leftInset() / 2 - c.x) / c.z - w / 2), y: Math.round((innerHeight / 2 - c.y) / c.z - h / 2) });
-      state.bounds = boundsOf(state.pins); render(); drawMini(); buildEdge(); fillArchive();
+      state.bounds = boundsOf(state.pins); updateZMin(); render(); drawMini(); buildEdge(); fillArchive();
       toast('Added · only on your screen');
     });
   });
@@ -703,7 +736,7 @@
     
     if (state.playerOpen) { state.playerOpen = false; drawPlayer(); }
   });
-  window.addEventListener('resize', function () { buildEdge(); applyCam(); });
+  window.addEventListener('resize', function () { updateZMin(); buildEdge(); applyCam(); });
 
   // ---------- início ----------
   try { state.likes = JSON.parse(store('mosaico-likes') || '{}') || {}; } catch (e) { state.likes = {}; }
