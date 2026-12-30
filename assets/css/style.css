@@ -133,7 +133,8 @@ body.edge-on .edge-hint{opacity:1}
 [data-theme="dark"] .archive{background:#121214;color:#F5F5F4}
 .archive-scroll{position:absolute;inset:0;overflow:auto}
 .archive-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:28px 36px 40px}
-.archive-head h1{margin:0;font:700 22px var(--font-sans);letter-spacing:-.4px}
+/* Renata / Archive: mesma tipografia do Info (regular, sem ajuste de espaçamento) */
+.archive-head h1{margin:0;font:400 17.6px var(--font-sans);letter-spacing:normal}
 .archive-left{display:flex;flex-direction:column;gap:18px}
 .archive-filter{display:flex;flex-wrap:wrap;gap:4px 22px;font:500 13px var(--font-sans)}
 .archive-filter button{border:0;background:none;padding:6px 0;margin:0;font:inherit;color:#9A9A9A;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px;position:relative;transition:color .2s ease}
@@ -238,9 +239,9 @@ body.edge-on .edge-hint{opacity:1}
 .sheet .x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .sheet .quote{font:400 34px/1.4 var(--font-serif)}.sheet .quote mark{background:linear-gradient(180deg,transparent 58%,var(--highlight) 58%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sheet .note{font:400 22px/1.6 var(--font-serif)}
-.archive-float{position:absolute;left:50%;top:16px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #EEE;border-radius:999px;padding:10px 18px;font:700 14px var(--font-sans);transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.archive-float{position:absolute;left:50%;top:16px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #EEE;border-radius:999px;padding:10px 18px;font:400 11.2px var(--font-sans);transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .archive-float.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.archive-float .muted{font-weight:500;margin-left:6px}
+.archive-float .muted{font-weight:400;margin-left:6px}
 [data-theme="dark"] .archive-float{background:rgba(30,30,34,.92);border-color:#2A2A2E}
 .archive.peek{pointer-events:none}
 .edge-frame{transform-origin:50% 50%}
