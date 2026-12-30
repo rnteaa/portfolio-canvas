@@ -16,7 +16,7 @@
     LinkedIn: { logo: 'in', color: 'var(--source-linkedin)', eyebrow: 'LINKEDIN · POST' },
     Pinterest: { logo: 'P', color: 'var(--source-pinterest)', eyebrow: 'PINTEREST · PIN' }
   };
-  var Z_MIN = 0.17, Z_MAX = 1.6, EDGE_COUNT = 7, PORT = { x: -625, y: -625, w: 1250, h: 1250 };
+  var Z_MIN = 0.10, Z_MAX = 1.6, EDGE_COUNT = 7, PORT = { x: -625, y: -625, w: 1250, h: 1250 };
 
   var $ = function (s) { return document.querySelector(s); };
   function on(sel, ev, fn) { var n = document.querySelector(sel); if (n) n.addEventListener(ev, fn); }
@@ -245,12 +245,12 @@
   });
 
   // ---------- Borda do mapa → Archive ----------
-  // No celular o board inteiro não cabia no zoom mínimo fixo (17%): o mínimo agora acompanha o tamanho da tela
+  // No celular o board inteiro não cabia no zoom mínimo fixo: a Borda do mapa chega em 10%, e no celular o mínimo acompanha o tamanho da tela
   function updateZMin() {
     var b = state.bounds;
     if (!b || !b.w) return;
     var fit = Math.min((innerWidth - 24) / b.w, (innerHeight - 24) / b.h);
-    Z_MIN = isMobile() ? Math.max(0.05, Math.min(0.17, fit * 0.9)) : 0.17;
+    Z_MIN = isMobile() ? Math.max(0.05, Math.min(0.10, fit * 0.9)) : 0.10;
   }
   function isMobile() { return innerWidth <= 700; }
   function atMin() { return state.cam.z <= Z_MIN + 0.0005; }
