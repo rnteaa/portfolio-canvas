@@ -134,6 +134,7 @@
         if (clickable && tag !== 'a') { node.setAttribute('role', 'button'); node.tabIndex = 0; }
         var label = p.group === 'ref' ? (p.ref.title + (p.ref.author ? ', ' + p.ref.author : '')) : (p.label || '');
         if (label) node.setAttribute('aria-label', label);
+        if (clickable) node.dataset.cursor = cursorLabel(p);
         node.innerHTML = '<div class="face">' + (p.group === 'ref' ? refInner(p.ref) + likeBtn(keyOf(p.ref)) : p.html) + '</div>';
         node.addEventListener('click', function (e) { onCardClick(p, e); });
         node.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && node.tagName !== 'A') { e.preventDefault(); onCardClick(p, e); } });
@@ -147,6 +148,17 @@
     Object.keys(existing).forEach(function (k) { existing[k].remove(); });
   }
 
+  // o que o clique no card faz, na etiqueta do cursor (cursor.js)
+  function cursorLabel(p) {
+    if (p.id === 'resume') return 'Open PDF ↗';
+    if (p.id === 'place') return 'Open map ↗';
+    if (p.url) return 'Open ↗';
+    if (p.email) return 'Copy email';
+    if (p.go) return 'See portfolio';
+    if (p.caseIndex != null) return 'View case';
+    if (p.group === 'ref' && (p.kind === 'quote' || p.kind === 'note')) return 'Read';
+    return 'View details';
+  }
   function onCardClick(p, e) {
     var like = e.target.closest && e.target.closest('[data-like]');
     if (like) { e.preventDefault(); e.stopPropagation(); toggleLike(like.dataset.like); return; }

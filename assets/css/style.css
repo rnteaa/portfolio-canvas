@@ -323,3 +323,11 @@ html,body,.ui,.glass,button,.zoom,.zoom *{touch-action:manipulation}
 
 /* pinça em cima dos menus não amplia a página */
 .ui,.ui *{touch-action:none}
+
+/* ---------- cursor do board: Peça que fala (assets/js/cursor.js) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:65;pointer-events:none;opacity:0;transition:opacity .15s ease}
+.board-cursor .cursor{opacity:1}
+.cursor-body{position:absolute;left:0;top:0;width:14px;height:14px;background:var(--ink);box-shadow:0 0 0 1.5px var(--canvas),0 2px 8px rgba(0,0,0,.14);transition:background-color .15s ease}
+.cursor.is-down .cursor-body{background:#F2CE4B}
+.cursor-text{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:500 12px/1 var(--font-sans);color:var(--canvas);opacity:0}
+.board-cursor .viewport,.board-cursor .viewport *{cursor:none!important}
