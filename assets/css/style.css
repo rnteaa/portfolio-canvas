@@ -89,13 +89,8 @@ body.edge-on .panel{transform:translateX(-24px)}
 .namecard{border-radius:var(--radius-panel);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
 .namecard strong{font:700 24px var(--font-sans);letter-spacing:-.5px}.namecard span{font-size:14px}
 .seg{border-radius:var(--radius-btn);padding:4px;display:flex;gap:2px}
-.seg button{flex:1;height:38px;border:1px solid transparent;border-radius:10px;background:transparent;font:600 13px var(--font-sans);color:rgba(28,25,23,.55);cursor:pointer;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
-.seg button:hover{color:rgba(28,25,23,.8)}
-/* selecionado: o mesmo bloco escuro de antes, mas translúcido e mais suave */
-.seg button.on{background-color:rgba(28,25,23,.62);border-color:rgba(255,255,255,.12);color:#FFFFFF;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-[data-theme="dark"] .seg button{color:rgba(245,245,244,.55)}
-[data-theme="dark"] .seg button:hover{color:rgba(245,245,244,.82)}
-[data-theme="dark"] .seg button.on{background-color:rgba(245,245,244,.78);border-color:rgba(255,255,255,.3);color:#1C1917}
+.seg button{flex:1;height:38px;border:0;border-radius:10px;background:transparent;font:600 13px var(--font-sans);color:#57534E;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--card)}
 .goto{border-radius:var(--radius-panel);padding:10px;display:flex;flex-direction:column}
 .goto-label{font-size:14px;padding:8px 12px 6px}
 .goto button{height:44px;border:0;background:transparent;border-radius:var(--radius-item);display:flex;align-items:center;gap:14px;padding:0 12px;font:500 15px var(--font-sans);cursor:pointer;text-align:left}
