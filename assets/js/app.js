@@ -699,7 +699,16 @@
   }
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
-  viewport.addEventListener('wheel', function (e) {
+  viewport.addEventListener('wheel', boardWheel, { passive: false });
+  // Ctrl + scroll / pinça do trackpad em cima dos menus (nome, All/Work, Go to…) dava zoom na página inteira
+  // e o controle de zoom sumia da tela. Agora o gesto é desviado para o zoom do board.
+  document.addEventListener('wheel', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || viewport.contains(e.target)) return;
+    e.preventDefault();
+    if (state.open || !$('#sheet').hidden) return;
+    boardWheel(e);
+  }, { passive: false });
+  function boardWheel(e) {
     e.preventDefault();
     // normaliza: Firefox pode mandar o scroll em linhas ou páginas, não em pixels
     var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, ddx = e.deltaX * unit, ddy = e.deltaY * unit;
@@ -714,7 +723,7 @@
       if (state.filter === 'work') setFilter('all');
       state.cam.x -= ddx; state.cam.y -= ddy; applyCam();
     }
-  }, { passive: false });
+  }
 
   // segurar o "−" continua afastando: zoom, depois Borda do mapa, depois Archive
   function stopHold() { if (!hold) return; clearInterval(hold); hold = null; settle(); }

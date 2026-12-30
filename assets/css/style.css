@@ -319,3 +319,6 @@ html,body,.ui,.glass,button,.zoom,.zoom *{touch-action:manipulation}
 .viewport{touch-action:none}
 .archive,.archive *{touch-action:pan-y}
 .zoom,.zoom *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* pinça em cima dos menus não amplia a página */
+.ui,.ui *{touch-action:none}
