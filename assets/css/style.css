@@ -35,7 +35,8 @@ a.pin,button.pin{display:block;padding:0;border:0;background:none;text-align:lef
 .about .name{font:700 32px/1.1 var(--font-sans);letter-spacing:-1px}
 .about p{margin:10px 0 0;font:400 15px/1.5 var(--font-sans);color:var(--ink-muted)}
 .section{padding:18px;justify-content:space-between}
-.section .k{color:var(--ink-soft)}.section .title{font:700 19px/1.1 var(--font-sans);letter-spacing:-.4px}
+.section .k{color:var(--ink-soft)}.section p{margin:0;font:400 13px/1.45 var(--font-sans);color:var(--ink)}
+.how{display:grid;gap:18px}.how h3{margin:0 0 4px;font:600 13px/1.4 var(--font-sans);color:var(--ink-muted)}.how p{margin:0;font:400 15px/1.6 var(--font-sans);max-width:62ch}
 .link{padding:22px;gap:10px}
 .icon{width:40px;height:40px;border-radius:11px;color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px var(--font-sans);flex:none}
 .icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

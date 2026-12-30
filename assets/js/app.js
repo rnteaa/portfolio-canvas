@@ -63,7 +63,7 @@
     var S = 215, at = function (c, r) { return { x: PORT.x + c * S, y: PORT.y + r * S }; }, pins = [];
     var add = function (id, kind, cell, w, h, html, extra) { pins.push(Object.assign({ id: id, kind: kind, group: 'port', w: w, h: h, html: html, rot: 0 }, at(cell[0], cell[1]), extra || {})); };
     add('about', 'about', [0, 0], px(2), px(2), '<div class="fill about"><span class="avatar" aria-hidden="true">' + esc(P.about.initials) + '</span><span style="margin-top:auto"><span class="name">' + esc(P.about.name) + '</span><p>' + esc(P.about.text) + '</p></span></div>', { view: true, label: 'About ' + P.about.name + ': open details' });
-    add('section', 'section', [2, 0], px(1), px(1), '<div class="fill section"><span class="k">' + esc(P.section.eyebrow) + '</span><span class="title">' + esc(P.section.title) + '</span></div>', { go: 'port', label: P.section.title + ': show the portfolio' });
+    add('section', 'section', [2, 0], px(1), px(1), '<div class="fill section"><span class="k">' + esc(P.section.eyebrow) + '</span><p>' + esc(P.section.text) + '</p></div>', { view: true, label: P.section.eyebrow + ': ' + P.section.text });
     var L = {}; P.links.forEach(function (l) { L[l.id] = l; });
     var link = function (l, badge, inner) { return '<div class="fill link"><span class="icon" style="background:' + badge + '">' + inner + '</span><span class="t" style="' + (l.email ? 'font-size:21px;font-weight:700;letter-spacing:-.4px;word-break:break-all' : '') + '">' + esc(l.title) + '</span><span class="m">' + esc(l.subtitle) + '</span><span class="pillbtn' + (l.email ? ' dark' : '') + '" style="margin-top:auto">' + esc(l.action) + '</span></div>'; };
     if (L.linkedin) add('linkedin', 'link', [3, 0], px(1), px(1), link(L.linkedin, 'var(--source-linkedin)', 'in'), { url: L.linkedin.url, label: 'LinkedIn', opens: 'Opening LinkedIn' });
@@ -154,6 +154,7 @@
   function cursorLabel(p) {
     if (p.id === 'resume') return 'Open PDF ↗';
     if (p.id === 'place') return 'Open map ↗';
+    if (p.id === 'section') return 'Read more';
     if (p.url) return 'Open ↗';
     if (p.email) return 'Copy email';
     if (p.go) return 'See portfolio';
@@ -492,14 +493,17 @@
     $('#like-case').addEventListener('click', function () { toggleLike(k); });
   }
   // Folha de detalhes (como o "viewer" do protótipo): About, Experience, notas, citações e refs sem link.
-  var KIND = { about: 'ABOUT', cv: 'EXPERIENCE', quote: 'QUOTE', note: 'NOTE', book: 'BOOK', article: 'ARTICLE', link: 'LINK' };
+  var KIND = { about: 'ABOUT', section: 'ABOUT THIS PORTFOLIO', cv: 'EXPERIENCE', quote: 'QUOTE', note: 'NOTE', book: 'BOOK', article: 'ARTICLE', link: 'LINK' };
   function viewable() { return state.pins.filter(function (q) { return q.view || (q.group === 'ref' && !q.url); }); }
   function openView(p) {
     state.sheetCase = null;
     var P = state.profile, r = p.ref, kind = r ? r.type : p.kind, k = r ? keyOf(r) : 'pin:' + p.id, liked = !!state.likes[k];
     var title, sub = '', body = '', extra = '', action = '';
     if (kind === 'about') { title = P.about.name; sub = P.headline; body = P.about.bio || P.about.text; }
-    else if (kind === 'cv') {
+    else if (kind === 'section') {
+      title = P.section.title;
+      extra = '<div class="how">' + P.section.parts.map(function (t) { return '<section><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p></section>'; }).join('') + '</div>';
+    } else if (kind === 'cv') {
       title = P.experience.title; sub = P.experience.subtitle; body = P.experience.summary || '';
       extra = '<div class="jobs">' + P.experience.jobs.map(function (j) { return '<div class="jobrow"><span><strong>' + esc(j.role) + '</strong><span class="muted">' + esc(j.company) + '</span></span><span class="muted">' + esc(j.duration) + '</span></div>'; }).join('') + '</div>';
       var res = P.links.filter(function (l) { return l.id === 'resume'; })[0];

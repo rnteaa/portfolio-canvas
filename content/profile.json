@@ -8,8 +8,16 @@
     "bio": "From Biotechnology to Graphic Design to Digital Product Design: a path shaped by curiosity, systems thinking and an obsession with detail. Today I help reshape the way people teach and learn at Teachable, designing interfaces, design systems and payment tools, and prototyping in high fidelity with a touch of AI in the workflow. Outside of work I read, swim and build things just to understand them better."
   },
   "section": {
-    "eyebrow": "Portfolio",
-    "title": "Selected work"
+    "eyebrow": "How this works",
+    "text": "I think by collecting, so I built a board: my work in the center, what shapes it all around.",
+    "title": "A portfolio you can wander",
+    "parts": [
+      ["How it works", "Drag to move, pinch or Ctrl + scroll to zoom. My work is in the center and my references are around it. Keep zooming out and you reach the Archive, where everything I save ends up."],
+      ["Why it exists", "I wanted something closer to a personal collection than a gallery of finished screens. The cases show what I delivered. The references show what I was reading and noticing along the way."],
+      ["How I think", "I came to product design through Biotechnology and Graphic Design. I look for the system first, then I obsess over the details."],
+      ["How I create", "I prototype in high fidelity, with AI in the workflow, because I want to feel an interaction before I trust it."],
+      ["How I innovate", "I build things just to understand them better. A map with an edge, a cursor that tells you what comes next, a browser tab that falls asleep: each one began as a small experiment."]
+    ]
   },
   "status": {
     "title": "Currently at Teachable",
