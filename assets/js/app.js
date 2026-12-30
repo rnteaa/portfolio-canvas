@@ -719,13 +719,24 @@
   // segurar o "−" continua afastando: zoom, depois Borda do mapa, depois Archive
   function stopHold() { if (!hold) return; clearInterval(hold); hold = null; settle(); }
   $('#zoom-out').addEventListener('pointerdown', function (e) {
-    e.preventDefault(); try { this.setPointerCapture(e.pointerId); } catch (x) {}
+    e.preventDefault(); if (hold) { clearInterval(hold); hold = null; }
+    try { this.setPointerCapture(e.pointerId); } catch (x) {}
     var cx = innerWidth / 2, cy = innerHeight / 2;
     var tick = function () { if (atMin()) scrub(0.012); else zoomAt(state.cam.z * 0.97, cx, cy); };
     tick(); hold = setInterval(tick, 16);
   });
   $('#zoom-out').addEventListener('pointerup', stopHold);
   $('#zoom-out').addEventListener('pointercancel', stopHold);
+  $('#zoom-out').addEventListener('lostpointercapture', stopHold);
+  window.addEventListener('blur', stopHold);
+  // toque duplo rápido no controle de zoom não pode virar zoom da página inteira (bug no celular)
+  var lastTap = 0;
+  $('.zoom').addEventListener('touchend', function (e) {
+    var now = Date.now();
+    if (now - lastTap < 350) { e.preventDefault(); if (e.target.closest('#zoom-in')) $('#zoom-in').click(); }
+    lastTap = now;
+  }, { passive: false });
+  $('.zoom').addEventListener('dblclick', function (e) { e.preventDefault(); });
   $('#zoom-out').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (atMin()) scrub(0.3); else zoomAt(state.cam.z / 1.25, innerWidth / 2, innerHeight / 2); } });
   $('#zoom-in').addEventListener('click', function () { if (state.over > 0) return animOver(0); zoomAt(state.cam.z * 1.25, innerWidth / 2, innerHeight / 2); });
 
