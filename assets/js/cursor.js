@@ -11,7 +11,7 @@
   node.className = 'cursor'; node.setAttribute('aria-hidden', 'true'); body.className = 'cursor-body'; text.className = 'cursor-text';
   node.appendChild(body); node.appendChild(text); document.body.appendChild(node);
 
-  var DOT = 14, TAG = 28;
+  var DOT = 14, TAG = 28, SIZE = 0.9;   // SIZE: escala do cursor inteiro (peça e etiqueta)
   var m = { x: 0, y: 0 }, s = { x: 0, y: 0 }, v = { x: 0, y: 0 }, k = 0, press = 0, label = '', width = 0, over = false, down = false, on = false, raf = 0, last = 0;
 
   function show(yes) {
@@ -46,7 +46,7 @@
     var w = (DOT + (Math.max(DOT, width) - DOT) * k) * (1 + stretch * 0.9) * (1 - press * 0.2);
     var h = (DOT + (TAG - DOT) * k) * (1 - stretch * 0.3) * (1 - press * 0.2);
     var angle = stretch > 0.03 ? Math.atan2(v.y, v.x) : 0;
-    node.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0)';
+    node.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0) scale(' + SIZE + ')';
     body.style.width = w.toFixed(1) + 'px'; body.style.height = h.toFixed(1) + 'px';
     body.style.transform = 'translate(-50%,-50%) rotate(' + angle.toFixed(3) + 'rad)';
     body.style.borderRadius = (4 + 5 * k).toFixed(1) + 'px';
