@@ -41,13 +41,13 @@ a.pin,button.pin{display:block;padding:0;border:0;background:none;text-align:lef
 .icon{width:40px;height:40px;border-radius:11px;color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px var(--font-sans);flex:none}
 .icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif.woff2) format("woff2");font-display:swap}
-.status{--brand:#E6FF32;padding:20px 0 0;justify-content:space-between;background:#000;color:#fff}
+.status{padding:20px 0 0;justify-content:space-between;background:var(--status-bg);color:var(--status-ink)}
 [data-theme="dark"] .status{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);border-radius:inherit}
-.status .dot{width:12px;height:12px;margin:4px 0 0 20px;border-radius:50%;background:var(--brand);position:relative}
-.status .dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--brand);opacity:.35;animation:statusPulse 2.4s ease-out infinite}
-.status .title{margin-top:auto;padding:0 20px 14px;font:400 25px/1 "Instrument Serif",var(--font-serif);letter-spacing:-.4px}
-.status .title em{display:block;font-style:normal;font-size:42px;letter-spacing:-1px;color:var(--brand)}
-.status .strip{overflow:hidden;background:var(--brand);color:#000;height:34px;display:flex;align-items:center;flex:none}
+.status .dot{width:12px;height:12px;margin:4px 0 0 20px;border-radius:50%;background:var(--status-dot);position:relative}
+.status .dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--status-dot);opacity:.35;animation:statusPulse 2.4s ease-out infinite}
+.status .title{margin-top:auto;padding:0 20px 14px;font:400 25px/1 var(--font-brand);letter-spacing:-.4px}
+.status .title em{display:block;font-style:normal;font-size:42px;letter-spacing:-1px;color:var(--status-dot)}
+.status .strip{overflow:hidden;background:var(--status-dot);color:#000;height:34px;display:flex;align-items:center;flex:none}
 .status .run{display:flex;flex:none;white-space:nowrap;font:600 12px/1 var(--font-sans);animation:statusRun 26s linear infinite}
 .status .run i{font-style:normal;margin:0 12px;opacity:.55}
 .pin:hover .run,.pin:focus-visible .run{animation-play-state:paused}
@@ -84,6 +84,33 @@ a.pin,button.pin{display:block;padding:0;border:0;background:none;text-align:lef
 .article .txt{flex:1;padding:16px 20px 18px;display:flex;flex-direction:column;gap:6px;min-height:0}
 .srcrow{display:flex;align-items:center;gap:6px;color:var(--ink)}
 .logo{width:16px;height:16px;border-radius:4px;color:#fff;font:700 10px Georgia,serif;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* cards por fonte: Substack (newsletter) e Medium (editorial), em 4 tamanhos: s 1×1, w 2×1, t 1×2, b 2×2 */
+.ns-head{display:flex;align-items:center;gap:7px;height:41px;padding:0 12px;border-bottom:1px solid var(--line);flex:none}
+.ns-head .logo{width:20px;height:20px;border-radius:5px;font:700 11px var(--font-sans)}
+.ns-pub{min-width:0;font:600 12px/1.3 var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-read{margin-left:auto;flex:none;padding:4px 9px;border-radius:var(--radius-pill);background:var(--source-substack);color:#fff;font:600 10px/1.2 var(--font-sans)}
+.ns-title,.nm-title,.ns-desc,.nm-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.ns-title{margin:10px 12px 0;font:700 16px/1.2 var(--font-serif);-webkit-line-clamp:4}
+.ns-desc{margin:6px 12px 0;font:400 12.5px/1.4 var(--font-serif);color:var(--ink-muted);-webkit-line-clamp:3}
+.ns-by{margin-top:auto;padding:8px 12px 12px;font:500 11px/1.3 var(--font-sans);color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-img,.nm-img{background:var(--frame) center/cover no-repeat;flex:none}
+.nsub.w{flex-direction:row}.ns-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.nsub.w .ns-img{width:150px}.nsub.w .ns-title{margin:12px 14px 0;font-size:18px;-webkit-line-clamp:3}
+.nsub.t .ns-img{height:120px}.nsub.t .ns-title{margin-top:12px;font-size:17px}
+.nsub.b .ns-img{flex:1;min-height:0}.nsub.b .ns-title{margin:14px 16px 0;font-size:21px;-webkit-line-clamp:3}.nsub.b .ns-desc{margin:6px 16px 0;-webkit-line-clamp:2}.nsub.b .ns-by{margin-top:0;padding:12px 16px 14px}
+.nmed{padding:14px}
+.nm-by{display:flex;align-items:center;gap:7px;flex:none;font:500 11px/1.3 var(--font-sans);color:var(--ink)}
+.nm-av{width:18px;height:18px;border-radius:50%;background:var(--avatar);color:#57534E;display:grid;place-items:center;font:600 9px var(--font-sans);flex:none}
+.nm-who{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm-who em{font-style:normal;color:var(--ink-muted)}
+.nm-title{margin-top:8px;font:700 16px/1.15 var(--font-serif);letter-spacing:-.3px;-webkit-line-clamp:4}
+.nm-desc{margin-top:8px;font:400 12.5px/1.45 var(--font-serif);color:var(--ink-muted);-webkit-line-clamp:3}
+.nm-img{border-radius:4px}
+.nm-foot{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;flex:none;font:500 11px/1.3 var(--font-sans);color:var(--ink-muted)}
+.nm-foot .logo{background:var(--source-medium);color:var(--card)}
+.nmed.w{padding:14px 16px}.nm-mid{flex:1;min-height:0;display:flex;gap:14px}.nmed.w .nm-title{flex:1;align-self:flex-start;font-size:18px}.nmed.w .nm-img{width:84px;height:84px;margin-top:8px}
+.nmed.t .nm-title{font-size:18px;-webkit-line-clamp:5}.nmed.t .nm-desc{-webkit-line-clamp:4}.nmed.t .nm-img{height:110px;margin-top:10px}
+.nmed.b{padding:16px 18px}.nmed.b .nm-title{font-size:24px;-webkit-line-clamp:4}.nmed.b .nm-desc{-webkit-line-clamp:2}.nmed.b .nm-img{flex:1;min-height:0;margin:10px 0}
+.nsub~.like,.nmed~.like{top:auto;bottom:7px}
 .rec{padding:22px 24px 18px;gap:12px}
 .rec-q{font:400 25px/1.45 var(--font-serif);color:#222}
 .rec-q mark,.tile mark{background:linear-gradient(180deg,transparent 58%,var(--highlight) 58%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}

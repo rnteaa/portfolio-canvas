@@ -19,9 +19,9 @@
   --source-pinterest: #E60023;
   --accent-resume: #DC2626;
   --avatar: #E7E5E4;
-  --status-bg: #F0FDF4;
-  --status-ink: #14532D;
-  --status-dot: #22C55E;
+  --status-bg: #000000;
+  --status-ink: #FFFFFF;
+  --status-dot: #E6FF32;
   --place-land: #E8F1EC;
   --place-water: #BFDBFE;
   --place-pin: #2563EB;
@@ -38,6 +38,7 @@
   --font-sans: Inter, system-ui, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, Menlo, monospace;
+  --font-brand: "Instrument Serif", Georgia, serif;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;

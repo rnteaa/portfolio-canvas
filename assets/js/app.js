@@ -8,6 +8,7 @@
   var U = 175, G = 40;                                   // grid-unit, grid-gap
   var SIZE = { s: [1, 1], w: [2, 1], t: [1, 2], b: [2, 2] };
   var TYPE_SIZE = { book: 't', article: 'b', note: 'w', quote: 'b', link: 's' };
+  var NATIVE = { Substack: 1, Medium: 1 }, SIZE_CYCLE = ['s', 'w', 't', 'b'];   // fontes com card próprio, em 4 tamanhos
   var SOURCES = {
     Medium: { logo: 'M', color: 'var(--source-medium)', eyebrow: 'MEDIUM' },
     Substack: { logo: 'S', color: 'var(--source-substack)', eyebrow: 'SUBSTACK · ESSAY' },
@@ -47,11 +48,44 @@
   // ---------- cards ----------
   var ICON = { resume: 'M12 3v12M7 10l5 5 5-5M5 20h14', mail: 'M4 5h16v14H4zM20 6l-8 7-8-7', arrow: 'M7 17 17 7M7 7h10v10', heart: 'M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.8 1.4-1.7 3-2.8 5-2.8 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21Z', close: 'M6 6l12 12M18 6 6 18' };
   function sourceOf(r) { return SOURCES[r.source] || { logo: String(r.source || '·').charAt(0), color: 'var(--ink)', eyebrow: String(r.source || '').toUpperCase() }; }
+  // Fontes com card próprio alternam os 4 tamanhos por ordem de salvas (1ª quadrada, 2ª larga, 3ª alta, 4ª grande, 5ª volta ao quadrado)
+  function setSizes(refs) {
+    var n = {};
+    refs.slice().sort(bySaved).reverse().forEach(function (r) {
+      if (r.type !== 'article' || !NATIVE[r.source]) return;
+      n[r.source] = (n[r.source] || 0) + 1; r._size = SIZE_CYCLE[(n[r.source] - 1) % 4];
+    });
+    return refs;
+  }
+  function sizeOf(r) { return SIZE[r._size || TYPE_SIZE[r.type] || 's']; }
   function signature(r) { return r.type === 'quote' ? esc(r.author || '') + (r.source ? ' — ' + esc(r.source) : '') : '— ' + esc(r.author || 'Renata') + (r.date ? ', ' + esc(r.date) : ''); }
   function likeCount(k) { return (hash(k) % 37) + 3 + (state.likes[k] ? 1 : 0); }
   function likeBtn(k) { var on = !!state.likes[k]; return '<span class="like' + (on ? ' on' : '') + '" role="button" tabindex="0" data-like="' + esc(k) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove like' : 'Like') + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="' + (on ? 'currentColor' : 'none') + '"><path d="' + ICON.heart + '"/></svg><span>' + likeCount(k) + '</span></span>'; }
 
+  function bg(r) { return ' style="background-image:url(\'' + esc(r.image || '') + '\')"'; }
+  // Substack: cara de newsletter (publicação no topo, título em serifa, Read)
+  function substackInner(r, z) {
+    var head = '<div class="ns-head"><span class="logo" style="background:var(--source-substack)">S</span><span class="ns-pub">' + esc(r.pub || 'Substack') + '</span>' + (z === 'w' || z === 'b' ? '<span class="ns-read">Read</span>' : '') + '</div>';
+    var title = '<div class="ns-title">' + esc(r.title) + '</div>', by = '<div class="ns-by">' + esc(r.author) + (z === 'w' || z === 'b' ? ' · Essay' : '') + '</div>';
+    var desc = r.description ? '<div class="ns-desc">' + esc(r.description) + '</div>' : '', img = r.image ? '<div class="ns-img"' + bg(r) + '></div>' : '';
+    if (z === 'w') return '<div class="fill nsub w"><div class="ns-col">' + head + title + by + '</div>' + img + '</div>';
+    if (z === 's') return '<div class="fill nsub s">' + head + title + by + '</div>';
+    return '<div class="fill nsub ' + z + '">' + head + img + title + desc + by + '</div>';
+  }
+  // Medium: editorial (autor, título em serifa, miniatura, tempo de leitura)
+  function mediumInner(r, z) {
+    var time = (String(r.eyebrow || '').match(/\d+ min read/i) || ['Medium'])[0].toLowerCase().replace('medium', 'Medium');
+    var by = '<div class="nm-by"><span class="nm-av" aria-hidden="true">' + esc(String(r.author || 'M').charAt(0)) + '</span><span class="nm-who">' + esc(r.author) + (r.pub && r.pub !== 'Medium' && (z === 'w' || z === 'b') ? ' <em>in ' + esc(r.pub) + '</em>' : '') + '</span></div>';
+    var title = '<div class="nm-title">' + esc(r.title) + '</div>', img = r.image ? '<div class="nm-img"' + bg(r) + '></div>' : '';
+    var desc = r.description ? '<div class="nm-desc">' + esc(r.description) + '</div>' : '';
+    var foot = '<div class="nm-foot"><span class="logo">M</span>' + esc(time) + '</div>';
+    if (z === 'w') return '<div class="fill nmed w">' + by + '<div class="nm-mid">' + title + img + '</div>' + foot + '</div>';
+    if (z === 's') return '<div class="fill nmed s">' + by + title + foot + '</div>';
+    return '<div class="fill nmed ' + z + '">' + by + title + (z === 't' ? img + desc : desc + img) + foot + '</div>';
+  }
+
   function refInner(r) {
+    if (r.type === 'article' && r._size) return r.source === 'Medium' ? mediumInner(r, r._size) : substackInner(r, r._size);
     if (r.type === 'book') return '<div class="fill book"><div class="frame"><div class="cover" style="width:100px;background-image:url(\'' + esc(r.image || '') + '\')"></div></div><div class="txt"><span class="k">' + esc(r.status || 'Book') + '</span><span class="t clamp2">' + esc(r.title) + '</span><span class="m clamp2">' + esc(r.author) + '</span></div></div>';
     if (r.type === 'article') { var s = sourceOf(r); return '<div class="fill article"><div class="img" style="background-image:url(\'' + esc(r.image || '') + '\')"></div><div class="txt"><span class="k srcrow"><span class="logo" style="background:' + s.color + '">' + esc(s.logo) + '</span>' + esc(r.eyebrow || s.eyebrow) + '</span><span class="t clamp2">' + esc(r.title) + '</span><span class="m" style="margin-top:auto">' + esc(r.author) + '</span></div></div>'; }
     if (r.type === 'quote') return '<div class="fill rec"><div class="rec-q"><mark>' + esc(r.title) + '</mark></div><div class="sig">' + signature(r) + '</div></div>';
@@ -97,7 +131,7 @@
       return false;
     };
     list.forEach(function (r) {
-      var sz = SIZE[TYPE_SIZE[r.type] || 's'], w = px(sz[0]), h = px(sz[1]), best = null, R = 0;
+      var sz = sizeOf(r), w = px(sz[0]), h = px(sz[1]), best = null, R = 0;
       for (var tries = 0; tries < 40 && !best; tries++) {
         var ang = cur + (tries % 2 ? 1 : -1) * Math.floor(tries / 2) * 0.004;
         for (var ring = 0; ring < 80 && !best; ring++) {
@@ -579,7 +613,7 @@
       var base = SAMPLE[b.dataset.add];
       var r = Object.assign({}, base, { onBoard: true, saved: new Date().toISOString().slice(0, 16), title: base.title + (state.n > 1 ? ' (' + state.n + ')' : '') });
       state.extra.push(r);
-      var sz = SIZE[TYPE_SIZE[r.type] || 's'], w = px(sz[0]), h = px(sz[1]), c = state.cam;
+      var sz = sizeOf(r), w = px(sz[0]), h = px(sz[1]), c = state.cam;
       state.pins.push({ id: 'r:' + keyOf(r), kind: r.type, group: 'ref', ref: r, w: w, h: h, rot: 0, fresh: true,
         x: Math.round((innerWidth / 2 + leftInset() / 2 - c.x) / c.z - w / 2), y: Math.round((innerHeight / 2 - c.y) / c.z - h / 2) });
       state.bounds = boundsOf(state.pins); updateZMin(); render(); drawMini(); buildEdge(); fillArchive();
@@ -782,7 +816,7 @@
   try { state.likes = JSON.parse(store('mosaico-likes') || '{}') || {}; } catch (e) { state.likes = {}; }
   Promise.all([fetch('content/profile.json').then(function (r) { return r.json(); }), fetch('content/refs.json').then(function (r) { return r.json(); })])
     .then(function (res) {
-      state.profile = res[0]; state.refs = res[1];
+      state.profile = res[0]; state.refs = setSizes(res[1]);
       $('#p-name').textContent = state.profile.name; $('#p-headline').textContent = state.profile.headline;
       var t = store('mosaico-theme'); if (t) setTheme(t);
       build(7);

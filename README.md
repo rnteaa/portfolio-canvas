@@ -14,6 +14,7 @@ assets/js/app.js           o canvas: layout, zoom, arrastar, Borda do mapa e Arc
 content/profile.json       seus dados: sobre, links, experiência, cases
 content/refs.json          todas as referências (livros, artigos, notas, citações)
 content/images/            capas e imagens das referências
+design-system/             cópia do design system Mosaico (o site não usa esta pasta)
 ```
 
 ## Como adicionar uma referência
@@ -43,12 +44,15 @@ Abra `content/refs.json` e acrescente um item na lista (separado por vírgula do
   "title": "Título do artigo",
   "author": "Nome da pessoa",
   "source": "Medium",
+  "pub": "Bootcamp",
   "eyebrow": "MEDIUM · 6 MIN READ",
   "image": "content/images/nome-da-imagem.jpg",
   "url": "https://medium.com/..."
 }
 ```
-Fontes com selo pronto: `Medium`, `Substack`, `Dribbble`, `Behance`, `LinkedIn`, `Pinterest`.
+`Substack` e `Medium` têm card próprio, em 4 tamanhos que se alternam sozinhos por ordem de `saved` (quadrado, largo, alto, grande). `pub` é o nome da publicação: aparece no topo do card do Substack e como "in Bootcamp" no Medium. O tempo de leitura sai do `eyebrow`.
+
+As outras fontes usam o card geral de artigo. Já têm selo: `Dribbble`, `Behance`, `LinkedIn`, `Pinterest`.
 
 **Citação**
 ```json
@@ -95,7 +99,7 @@ e abra http://localhost:8000.
 
 ## Design system
 
-As decisões visuais estão no design system **Mosaico**. Quando algo mudar de forma definitiva no protótipo, o design system é atualizado no fim da sessão e `assets/css/tokens.css` é gerado de novo a partir dele.
+As decisões visuais estão no design system **Mosaico**, com uma cópia em [`design-system/`](design-system/README.md): regras, `tokens.json` e um README e uma prévia por componente. Quando algo mudar de forma definitiva no protótipo, o design system é atualizado no fim da sessão, e com ele a pasta `design-system/` e o `assets/css/tokens.css`.
 
 ## O que funciona no site
 

@@ -26,6 +26,7 @@
     "description": "I wrote a piece two weeks ago and some people felt seen or maybe exposed.",
     "url": "https://feifeiwrites.substack.com/p/how-to-start-having-original-thoughts",
     "source": "Substack",
+    "pub": "Feifei’s Substack",
     "eyebrow": "SUBSTACK · ESSAY",
     "image": "content/images/sub3.jpg"
   },
@@ -38,6 +39,7 @@
     "description": "What I’ve learned about where to start.",
     "url": "https://yuniversely.substack.com/p/a-learning-map-for-designers-building",
     "source": "Substack",
+    "pub": "yuniversely",
     "eyebrow": "SUBSTACK · ESSAY",
     "image": "content/images/sub2.jpg"
   },
@@ -50,6 +52,7 @@
     "description": "Is a UX designer in demand in 2026? The expectations just went up.",
     "url": "https://nurxmedov.substack.com/p/why-im-hiring-a-design-engineer-instead",
     "source": "Substack",
+    "pub": "nurxmedov",
     "eyebrow": "SUBSTACK · ESSAY",
     "image": "content/images/sub1.jpg"
   },
