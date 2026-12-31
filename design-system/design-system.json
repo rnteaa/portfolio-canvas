@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T18:10:00Z"
+ },
+ "title": "Mosaico",
+ "namespace": "Mosaico",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Renata",
+  "at": "2026-12-31T22:09:02Z",
+  "via": "Claude chat",
+  "note": "Cards próprios do Substack e do Medium em 4 tamanhos; Teachable, How this works, favicon, cursor, filtro do Archive, folha no celular e All/Work em vidro."
+ }
+}

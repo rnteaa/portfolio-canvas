@@ -1,0 +1,50 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mosaico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--canvas,#FAFAFA); color:var(--ink,#1C1917); font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; background-image:radial-gradient(var(--canvas-dot,rgba(0,0,0,.07)) 1px, transparent 1px); background-size:22px 22px; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .card { fill:var(--card,#fff); filter:drop-shadow(0 1px 2px rgba(28,25,23,.06)) drop-shadow(0 5px 14px rgba(28,25,23,.08)); }
+  .frame { filter:drop-shadow(0 1px 2px rgba(28,25,23,.06)) drop-shadow(0 5px 14px rgba(28,25,23,.08)); }
+  .frame { fill:var(--frame,#F5F3EF); }
+  .sub { fill:var(--source-substack,#FF6719); }
+  .ink { fill:var(--ink,#1C1917); }
+  .hl { fill:var(--highlight,#F6E7A8); }
+  .line { fill:var(--line,#EFEFEF); }
+  .r-lg { rx:18px; } .r-sm { rx:3px; }
+  .words { position:absolute; left:28px; bottom:28px; max-width:440px; }
+  .name { margin:0; font-size:112px; line-height:.92; font-weight:700; letter-spacing:-.04em; }
+  .tag { margin:8px 0 0 4px; font:400 14px/20px Georgia,"Times New Roman",serif; font-style:italic; color:var(--ink-muted,#78716C); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      card 2x2 (grid-unit scaled 0.4 = 156) · frame 1x2 with an ink book · card 2x1 holding a highlight bar · substack 16px badge
+  arrangement the Board itself: cards on the 175/40 grid at 0.4 scale, slightly rotated (±3.5°), bleeding off top and right
+  pattern     the canvas dot grid (canvas-dot every 22px) — "um canvas infinito" from the README
+  scales      grid-unit/grid-gap at 0.4 (70/16), corners radius-lg on cards, radius-sm on the book spine
+-->
+<g transform="rotate(-3 120 90)"><rect class="card r-lg" x="40" y="-30" width="156" height="156" rx="18"/><rect class="line" x="56" y="70" width="110" height="8" rx="4"/><rect class="sub r-sm" x="56" y="52" width="12" height="12" rx="3"/></g>
+<g transform="rotate(2.5 260 150)"><rect class="frame r-lg" x="224" y="40" width="70" height="156" rx="18"/><rect class="ink r-sm" x="239" y="70" width="40" height="60" rx="3"/></g>
+<g transform="rotate(-2 400 70)"><rect class="card r-lg" x="320" y="-20" width="170" height="156" rx="18"/></g>
+<g transform="rotate(1.5 160 230)"><rect class="card r-lg" x="70" y="186" width="156" height="70" rx="18"/><rect class="hl" x="86" y="216" width="104" height="10"/><rect class="line" x="86" y="236" width="60" height="5"/></g>
+<g transform="rotate(-3 380 230)"><rect class="card r-lg" x="300" y="170" width="156" height="156" rx="18"/></g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Mosaico</h1>
+<p class="tag">Everything I keep, unfiltered.</p>
+</div>
+</div>
+</body>
+</html>
