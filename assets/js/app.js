@@ -250,9 +250,11 @@
   function drawVp() {
     var c = state.cam, v = $('#mini-vp');
     var x = (-c.x / c.z - mini.ox) * mini.s, y = (-c.y / c.z - mini.oy) * mini.s, w = innerWidth / c.z * mini.s, h = innerHeight / c.z * mini.s;
-    var x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(MW, x + w), y1 = Math.min(MW, y + h);
+    // o quadro fica sempre inteiro dentro do mapa, com uma folga da borda, mesmo quando a câmera sai do board
+    var IN = 3, MIN = 12, clamp = function (n, a, b) { return Math.max(a, Math.min(b, n)); };
+    var x0 = clamp(x, IN, MW - IN - MIN), y0 = clamp(y, IN, MW - IN - MIN), x1 = clamp(x + w, x0 + MIN, MW - IN), y1 = clamp(y + h, y0 + MIN, MW - IN);
     v.style.left = x0 + 'px'; v.style.top = y0 + 'px';
-    v.style.width = Math.max(4, x1 - x0) + 'px'; v.style.height = Math.max(4, y1 - y0) + 'px';
+    v.style.width = (x1 - x0) + 'px'; v.style.height = (y1 - y0) + 'px';
   }
   $('#minimap').addEventListener('click', function (e) {
     var r = this.getBoundingClientRect(), k = r.width / MW || 1, wx = (e.clientX - r.left) / k / mini.s + mini.ox, wy = (e.clientY - r.top) / k / mini.s + mini.oy, z = state.cam.z;
